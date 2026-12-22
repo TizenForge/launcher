@@ -10,7 +10,7 @@ Choose what you see when you press **Home**. Keep favorite apps on the dock. Pre
 
 ## Use Launcher on its own
 
-Use a Linux PC and the [development CLI](https://github.com/TizenForge/tizenforge#getting-started). Enable Developer Mode, then check the TV and install Launcher.
+Use a Linux PC and the [TizenForge CLI](https://github.com/TizenForge/tizenforge#getting-started). Enable Developer Mode, then check the TV and install Launcher.
 
 ```sh
 tizenforge check
