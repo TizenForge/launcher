@@ -58,3 +58,5 @@ banner-menu | | right right hold
 hidden | hidden com.samsung.tv.store | up ok down down down down down ok down down down down down ok
 hidden-back | hidden com.samsung.tv.store | up ok down down down down down ok down down down down down ok back
 hide | | down hold down down down ok
+knob-clock-12   | clock-size large; clock 12; wallpaper vesper    |
+knob-clock-light   | saved light.jpg; wallpaper wallpaper:light.jpg; size large; clock-size large |

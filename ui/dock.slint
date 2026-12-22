@@ -1,4 +1,5 @@
-import { Card, Look, Line } from "parts.slint";
+import { Theme, Label } from "@tizenforge";
+import { Card, Look } from "parts.slint";
 import { Tile } from "card.slint";
 
 // The row of favorite apps at the bottom of Home.
@@ -15,11 +16,11 @@ export component Dock {
     property <length> step: self.tile-w + Look.gutter;
     // The row moves only when the focus comes near its right end.
     property <length> shift: clamp(root.selected - root.columns + 2, 0, max(0, root.cards.length - root.columns)) * self.step;
-    animate shift { duration: Look.scroll; easing: ease-out; }
+    animate shift { duration: Theme.scroll; easing: ease-out; }
     out property <length> top: root.height - 102px - self.tile-h;
 
     for card[index] in root.cards: Tile {
-        x: Look.margin + index * root.step - root.shift;
+        x: Theme.margin + index * root.step - root.shift;
         y: root.top;
         width: root.tile-w;
         height: root.tile-h;
@@ -30,11 +31,13 @@ export component Dock {
         lifted: root.editing && index == root.selected;
         presses: root.presses;
     }
-    if root.cards.length == 0: Line {
-        x: Look.margin;
-        baseline: root.top + root.tile-h / 2 + 8px;
-        text: "Press Down to open the Library and add apps to Home";
-        font-size: 24px;
-        color: Look.soft;
+    if root.cards.length == 0: Rectangle {
+        x: Theme.margin;
+        y: root.top + (root.tile-h - self.height) / 2;
+        width: text.preferred-width + 56px;
+        height: 64px;
+        border-radius: self.height / 2;
+        background: Look.plate;
+        text := Label { text: "Press Down to open the Library and add apps to Home"; }
     }
 }

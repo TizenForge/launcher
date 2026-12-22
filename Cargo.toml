@@ -25,6 +25,7 @@ libc = "0.2"
 
 [build-dependencies]
 slint-build = "=1.19.1"
+tizenforge-ui = { git = "https://github.com/TizenForge/platform.git" }
 
 # The tests render the built-in wallpapers in qemu-arm, so only the renderer is optimized.
 [profile.dev.package.resvg]

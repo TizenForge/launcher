@@ -1,7 +1,6 @@
 //! The wallpapers: the built-in wallpapers, the saved wallpapers in `wallpapers`, and the framing of a wallpaper.
-use crate::icon::{hsl, hue};
 use crate::settings::Framing;
-use slint::{Color, Rgba8Pixel, SharedPixelBuffer};
+use slint::{Rgba8Pixel, SharedPixelBuffer};
 use std::path::{Path, PathBuf};
 use tizenforge_system::{StorageManager, StorageState, StorageType};
 
@@ -83,13 +82,12 @@ pub enum Wallpaper {
 
 impl Wallpaper {
     /// Decode off the event loop. A built-in wallpaper fits the screen, so the framing is only for the other wallpapers.
-    pub fn load(&self, framing: &Framing) -> Result<(SharedPixelBuffer<Rgba8Pixel>, Theme), String> {
+    pub fn load(&self, framing: &Framing) -> Result<SharedPixelBuffer<Rgba8Pixel>, String> {
         let full = match self {
             Wallpaper::BuiltIn(built_in) => built_in.image()?.into_rgba8(),
             Wallpaper::File(path) => frame(picture(&read(path).map_err(|e| e.to_string())?)?, framing),
         };
-        let theme = theme(full.as_raw(), full.width() as usize);
-        Ok((SharedPixelBuffer::clone_from_slice(full.as_raw(), full.width(), full.height()), theme))
+        Ok(SharedPixelBuffer::clone_from_slice(full.as_raw(), full.width(), full.height()))
     }
 }
 
@@ -104,27 +102,31 @@ pub fn turn(since: u64, now: u64, minutes: u32) -> Option<(usize, u64)> {
     }
 }
 
-/// The colour that follows the wallpaper. docs/design.md gives the rules.
-#[derive(Debug, Clone, Copy, PartialEq)]
-pub struct Theme {
-    pub accent: Color,
+/// The colour of the shade: `Theme.back` of tizenforge-ui.
+const BACK: [f32; 3] = [13.0, 15.0, 19.0];
+
+/// The contrast of white text on a pixel under a shade.
+fn contrast(pixel: &Rgba8Pixel, shade: f32) -> f32 {
+    let light = |value: u8, back: f32| {
+        let c = (f32::from(value) * (1.0 - shade) + back * shade) / 255.0;
+        if c <= 0.04045 { c / 12.92 } else { ((c + 0.055) / 1.055).powf(2.4) }
+    };
+    1.05 / (0.2126 * light(pixel.r, BACK[0]) + 0.7152 * light(pixel.g, BACK[1]) + 0.0722 * light(pixel.b, BACK[2]) + 0.05)
 }
 
-fn colors(rgba: &[u8]) -> Theme {
-    let (h, s) = hue(crate::icon::accent(rgba));
-    // A fixed lightness keeps the accent legible on the panels, and a grey picture gives a grey accent.
-    Theme { accent: hsl(h, (s * 1.6).min(0.85), 0.8) }
-}
-
-/// The colours of a wallpaper. A grid of samples is enough, and converting two million pixels takes long on the TV.
-fn theme(rgba: &[u8], width: usize) -> Theme {
-    let mut sample = Vec::with_capacity(120 * 68 * 4);
-    for row in rgba.chunks_exact(width * 4).step_by(16) {
-        for p in row.as_chunks::<4>().0.iter().step_by(16) {
-            sample.extend_from_slice(p);
+/// The weakest shade that gives the large clock and its date a contrast of 4.5 to 1. A dark wallpaper needs none.
+pub fn shade(picture: &SharedPixelBuffer<Rgba8Pixel>) -> f32 {
+    let (width, height) = (picture.width() as usize, picture.height() as usize);
+    let mut shade = 0.0;
+    // The clock stays in this part of the screen with each tile size. A grid of samples is enough.
+    for row in picture.as_slice().chunks_exact(width.max(1)).take(height * 82 / 100).skip(height * 54 / 100).step_by(4) {
+        for pixel in row[..width * 27 / 100].iter().skip(width * 4 / 100).step_by(4) {
+            while contrast(pixel, shade) < 4.6 {
+                shade += 0.02;
+            }
         }
     }
-    colors(&sample)
+    shade
 }
 
 pub const MAX_BYTES: u64 = 16 * 1024 * 1024;
@@ -269,13 +271,21 @@ mod tests {
             for first in 0..threads {
                 scope.spawn(move || {
                     for built_in in BUILT_IN.iter().skip(first).step_by(threads) {
-                        let (pixels, _) = Wallpaper::BuiltIn(built_in).load(&Framing::default()).unwrap();
+                        let pixels = Wallpaper::BuiltIn(built_in).load(&Framing::default()).unwrap();
                         assert_eq!((pixels.width(), pixels.height()), (1920, 1080), "{}", built_in.name);
                         assert!(pixels.as_slice().iter().all(|pixel| pixel.a == 255), "{}", built_in.name);
                     }
                 });
             }
         });
+    }
+
+    #[test]
+    fn the_shade_keeps_the_clock_legible_and_leaves_a_dark_picture_alone() {
+        let picture = |value: u8| SharedPixelBuffer::clone_from_slice(&[value, value, value, 255].repeat(192 * 108), 192, 108);
+        assert_eq!(shade(&picture(40)), 0.0);
+        let white = shade(&picture(255));
+        assert!((0.5..0.65).contains(&white), "{white}");
     }
 
     #[test]
@@ -316,24 +326,5 @@ mod tests {
         assert_eq!(fitted.get_pixel(960, 20)[0], 255);
         assert_eq!(fitted.get_pixel(960, 1040)[0], 0);
         assert_eq!(fitted.get_pixel(0, 0)[0], 15);
-    }
-
-    fn picture(top: u8, bottom: [u8; 3]) -> Vec<u8> {
-        let mut rgba = Vec::new();
-        for y in 0..108 {
-            for _ in 0..192 {
-                rgba.extend(if y < 40 { [top, top, top, 255] } else { [bottom[0], bottom[1], bottom[2], 255] });
-            }
-        }
-        rgba
-    }
-
-    #[test]
-    fn the_accent_follows_the_hue_of_the_picture() {
-        let blue = theme(&picture(10, [20, 60, 200]), 192);
-        let (r, g, b) = (blue.accent.red(), blue.accent.green(), blue.accent.blue());
-        assert!(b > r && b > g && r > 120, "{:?}", blue.accent);
-        let grey = theme(&picture(90, [90, 90, 90]), 192);
-        assert_eq!(grey.accent.red(), grey.accent.blue());
     }
 }

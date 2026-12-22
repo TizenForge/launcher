@@ -1,7 +1,8 @@
-import { Card, SettingRow, MenuItem, InfoLine, KeyHint, Look, Line, Glyph, Network, Switch, Layer, Pill, Hints } from "parts.slint";
+import { Theme, Label, Line, Layer, Scrim, Switch, MenuRow, Field, Gear, Chevron } from "@tizenforge";
+import { Card, SettingRow, MenuItem, InfoLine, Hint, Look, Network, Pill, Hints } from "parts.slint";
 import { Tile } from "card.slint";
 import { Dock } from "dock.slint";
-export { Card, SettingRow, MenuItem, InfoLine, KeyHint, Look }
+export { Card, SettingRow, MenuItem, InfoLine, Hint, Theme }
 
 // The views. Rust uses the same numbers.
 global View {
@@ -14,7 +15,7 @@ global View {
 export component HomeWindow inherits Window {
     width: 1920px;
     height: 1080px;
-    background: Look.shade;
+    background: Theme.back;
 
     in property <int> view;
     // The Grid layout: the Library is the page behind the panels.
@@ -27,11 +28,13 @@ export component HomeWindow inherits Window {
     in property <int> signal;
     in property <string> date;
     in property <string> notice;
-    in property <[KeyHint]> hints;
+    in property <[Hint]> hints;
     in property <string> toast;
 
     in property <image> wallpaper;
     in property <bool> has-wallpaper;
+    // The strength of the shade behind the large clock on this wallpaper.
+    in property <float> shade: 0.4;
 
     // The knobs of docs/design.md.
     in property <int> columns: 6;
@@ -87,7 +90,7 @@ export component HomeWindow inherits Window {
     property <length> tile-h: round(self.tile-w * 9 / 16 / 1px) * 1px;
 
     property <float> customizing: root.view == View.settings ? 1 : 0;
-    animate customizing { duration: Look.slide; easing: ease-out; }
+    animate customizing { duration: Theme.slide; easing: ease-out; }
     // Shrink the actual screen into a preview, including its wallpaper, tiles and clock.
     Rectangle {
         width: root.width;
@@ -109,7 +112,7 @@ export component HomeWindow inherits Window {
         Layer {
             shown: root.library-base;
             Rectangle {
-                background: Look.shade.with-alpha(0.62);
+                background: Look.plate;
             }
         }
         // The status icons, the gear and the time share one pill, so they stay legible on a bright wallpaper.
@@ -117,18 +120,18 @@ export component HomeWindow inherits Window {
         time-probe := Text {
             visible: false;
             text: root.period == "" ? root.time : root.time + " " + root.period;
-            font-family: Look.font;
+            font-family: Theme.font;
             font-size: 36px;
             font-weight: 600;
         }
         if root.show-gear: Rectangle {
             property <length> icons: root.network >= 0 ? 136px : 72px;
-            x: root.width - Look.margin - self.width;
+            x: root.width - Theme.margin - self.width;
             y: 54px;
             width: self.icons + (top-time ? time-probe.preferred-width + 38px : 0px);
             height: 72px;
             border-radius: 36px;
-            background: Look.shade.with-alpha(0.6);
+            background: Look.plate;
             if top-time: Line {
                 x: parent.icons + 10px;
                 // The digits center on the pill.
@@ -143,11 +146,11 @@ export component HomeWindow inherits Window {
                 height: 72px;
                 border-radius: 36px;
                 background: root.wifi ? white : transparent;
-                animate background { duration: Look.focus; easing: ease-out; }
+                animate background { duration: Theme.focus; easing: ease-out; }
                 Network {
                     kind: root.network;
                     bars: root.signal;
-                    ink: root.wifi ? Look.ink : white;
+                    ink: root.wifi ? Theme.ink : white;
                 }
             }
             Rectangle {
@@ -156,12 +159,9 @@ export component HomeWindow inherits Window {
                 height: 72px;
                 border-radius: 36px;
                 background: root.gear && !root.wifi ? white : transparent;
-                animate background { duration: Look.focus; easing: ease-out; }
-                Glyph {
-                    width: 34px;
-                    height: 34px;
-                    kind: 4;
-                    ink: root.gear && !root.wifi ? Look.ink : white;
+                animate background { duration: Theme.focus; easing: ease-out; }
+                Gear {
+                    ink: root.gear && !root.wifi ? Theme.ink : white;
                 }
             }
         }
@@ -169,19 +169,29 @@ export component HomeWindow inherits Window {
         Layer {
             shown: !root.library-base && root.view != View.switcher;
             if root.clock == 0: Rectangle {
-                Line {
-                    x: digits.x + 3px;
-                    baseline: digits.baseline + 3px;
-                    text: root.time;
-                    cache-rendering-hint: true;
-                    font-size: 132px;
-                    font-weight: 300;
-                    letter-spacing: -4px;
-                    color: #00000073;
+                x: Theme.margin;
+                y: dock.top - 54px - self.height;
+                width: max(digits.preferred-width + (root.period == "" ? 0px : period.preferred-width + 20px), date.preferred-width);
+                height: 168px;
+                // The shade has no edge, so the wallpaper stays whole. A radial gradient ends at the corners of its element.
+                Rectangle {
+                    property <color> ink: Theme.back;
+                    width: 1500px;
+                    height: 1500px;
+                    x: (parent.width - self.width) / 2;
+                    y: (parent.height - self.height) / 2;
+                    background: @radial-gradient(circle,
+                        self.ink.with-alpha(root.shade) 0%,
+                        self.ink.with-alpha(root.shade) 17%,
+                        self.ink.with-alpha(root.shade * 0.85) 25%,
+                        self.ink.with-alpha(root.shade * 0.5) 38%,
+                        self.ink.with-alpha(root.shade * 0.18) 52%,
+                        self.ink.with-alpha(root.shade * 0.04) 63%,
+                        self.ink.with-alpha(0) 70%);
                 }
                 digits := Line {
-                    x: Look.margin - 6px;
-                    baseline: dock.top - 136px;
+                    x: -6px;
+                    baseline: 100px;
                     text: root.time;
                     // The TV only supplies a stencil for large outlined glyphs in a cached layer.
                     cache-rendering-hint: true;
@@ -189,36 +199,16 @@ export component HomeWindow inherits Window {
                     font-weight: 300;
                     letter-spacing: -4px;
                 }
-                if root.period != "": Line {
-                    x: digits.x + digits.preferred-width + 22px;
-                    baseline: digits.baseline + 25px;
-                    text: root.period;
-                    font-size: 40px;
-                    font-weight: 400;
-                    letter-spacing: 1px;
-                    color: #00000073;
-                }
-                if root.period != "": Line {
+                period := Line {
                     x: digits.x + digits.preferred-width + 20px;
-                    baseline: digits.baseline + 23px;
+                    baseline: digits.baseline;
                     text: root.period;
-                    font-size: 40px;
-                    font-weight: 400;
-                    letter-spacing: 1px;
+                    font-size: Theme.title;
                 }
-                Line {
-                    x: Look.margin + 2px;
-                    baseline: dock.top - 68px;
+                date := Line {
+                    x: 0;
+                    baseline: 158px;
                     text: root.date;
-                    font-size: 30px;
-                    color: #00000073;
-                }
-                Line {
-                    x: Look.margin;
-                    baseline: dock.top - 70px;
-                    text: root.date;
-                    font-size: 30px;
-                    color: #ffffffe0;
                 }
             }
             dock := Dock {
@@ -242,23 +232,23 @@ export component HomeWindow inherits Window {
             property <int> total: ceil(root.library.length / root.columns);
             property <length> top: root.library-title + root.library-note == "" ? 144px : root.columns == 7 ? 184px : 218px;
             property <length> scroll: max(0, floor(root.library-index / root.columns) - self.rows + 1) * self.row-step;
-            animate scroll { duration: Look.scroll; easing: ease-out; }
+            animate scroll { duration: Theme.scroll; easing: ease-out; }
 
             Line {
-                x: Look.margin;
+                x: Theme.margin;
                 baseline: grid.top - 22px;
                 text: root.library-title;
-                font-size: 44px;
+                font-size: Theme.title;
                 font-weight: 600;
             }
             Line {
-                x: Look.margin;
+                x: Theme.margin;
                 baseline: grid.top - 20px;
                 width: Look.row;
                 horizontal-alignment: right;
                 text: root.library-note;
-                font-size: 24px;
-                color: Look.soft;
+                font-size: Theme.note;
+                color: Theme.soft;
             }
             Rectangle {
                 y: grid.top;
@@ -269,17 +259,17 @@ export component HomeWindow inherits Window {
                     width: 5px;
                     height: grid.rows * grid.row-step - Look.gutter;
                     border-radius: 3px;
-                    background: Look.line;
+                    background: Theme.line;
                     Rectangle {
                         width: parent.width;
                         height: parent.height * grid.rows / grid.total;
                         y: parent.height * grid.scroll / (grid.total * grid.row-step);
                         border-radius: 3px;
-                        background: Look.soft;
+                        background: Theme.soft;
                     }
                 }
                 for card[index] in root.library: Tile {
-                    x: Look.margin + mod(index, root.columns) * (root.tile-w + Look.gutter);
+                    x: Theme.margin + mod(index, root.columns) * (root.tile-w + Look.gutter);
                     y: 28px + floor(index / root.columns) * grid.row-step - grid.scroll;
                     width: root.tile-w;
                     height: root.tile-h;
@@ -306,26 +296,26 @@ export component HomeWindow inherits Window {
         property <length> card-w: 408px;
         property <length> step: self.card-w + Look.gutter;
         property <length> shift: clamp(root.recent-index - 2, 0, max(0, root.recent.length - 4)) * self.step;
-        animate shift { duration: Look.scroll; easing: ease-out; }
+        animate shift { duration: Theme.scroll; easing: ease-out; }
         Rectangle {
-            background: @linear-gradient(180deg, Look.shade.with-alpha(0.55), Look.shade.with-alpha(0.8));
+            background: Look.plate;
         }
         Line {
-            x: Look.margin;
+            x: Theme.margin;
             baseline: 330px;
             text: "Running apps";
-            font-size: 44px;
+            font-size: Theme.title;
             font-weight: 600;
         }
         Line {
-            x: Look.margin;
+            x: Theme.margin;
             baseline: 372px;
             text: root.recent-note;
-            font-size: 24px;
-            color: Look.soft;
+            font-size: Theme.note;
+            color: Theme.soft;
         }
         for card[index] in root.recent: Tile {
-            x: Look.margin + index * parent.step - parent.shift;
+            x: Theme.margin + index * parent.step - parent.shift;
             y: 420px;
             width: parent.card-w;
             height: 230px;
@@ -338,25 +328,25 @@ export component HomeWindow inherits Window {
     // Settings fades in beside the live preview. Text that slides over the dark panel looks blurred.
     panel := Rectangle {
         property <float> open: root.customizing;
-        property <length> row-h: 76px;
+        property <length> row-h: Theme.menu-pitch;
         property <length> list-top: root.notice == "" ? 176px : 244px;
         property <length> scroll: max(0, root.setting-index - 9) * self.row-h;
-        animate scroll { duration: Look.scroll; easing: ease-out; }
+        animate scroll { duration: Theme.scroll; easing: ease-out; }
         x: root.width - self.width;
         width: 640px;
         opacity: self.open;
         visible: self.open > 0.01;
-        background: Look.panel;
+        background: Theme.panel;
         Rectangle {
             x: 0;
             width: 1px;
-            background: Look.line;
+            background: Theme.line;
         }
         Line {
             x: 56px;
             baseline: 126px;
             text: root.panel-title;
-            font-size: 44px;
+            font-size: Theme.title;
             font-weight: 600;
         }
         Text {
@@ -364,9 +354,9 @@ export component HomeWindow inherits Window {
             y: 156px;
             width: parent.width - 112px;
             text: root.notice;
-            font-family: Look.font;
-            font-size: 22px;
-            color: Look.accent;
+            font-family: Theme.font;
+            font-size: Theme.note;
+            color: Theme.accent;
             wrap: word-wrap;
         }
         Rectangle {
@@ -375,35 +365,35 @@ export component HomeWindow inherits Window {
             clip: true;
             for item[index] in root.settings: row := Rectangle {
                 property <bool> focused: index == root.setting-index && !root.menu-open;
-                property <color> fg: self.focused ? Look.ink : white.with-alpha(item.enabled ? 1 : 0.5);
-                property <color> fg2: self.focused ? #0b0f17c0 : white.with-alpha(item.enabled ? 0.72 : 0.4);
+                property <color> fg: self.focused ? Theme.ink : Theme.text.with-alpha(item.enabled ? 1 : 0.5);
+                property <color> fg2: self.focused ? Theme.ink-soft : item.enabled ? Theme.soft : Theme.text.with-alpha(0.4);
                 property <bool> arrows: item.kind == 1 && self.focused && item.enabled;
                 y: index * panel.row-h - panel.scroll;
                 height: panel.row-h;
                 visible: self.y > -panel.row-h && self.y < parent.height;
                 Rectangle {
                     x: 32px;
-                    y: 5px;
+                    y: 4px;
                     width: parent.width - 64px;
-                    height: parent.height - 10px;
-                    border-radius: 12px;
-                    background: parent.focused ? white : transparent;
+                    height: Theme.menu-row;
+                    border-radius: Theme.radius;
+                    background: parent.focused ? Theme.focus-fill : transparent;
                 }
                 if item.kind == 4 && item.label == "": Rectangle {
                     width: parent.width - 112px;
                     height: 1px;
-                    background: Look.line;
+                    background: Theme.line;
                 }
                 Line {
                     x: 56px;
                     width: item.kind == 4 || item.value == "" ? 460px : item.kind == 0 ? 320px : item.kind == 3 ? 250px : 246px;
                     overflow: elide;
-                    baseline: item.kind == 4 ? 55px : 47px;
+                    baseline: item.kind == 4 ? 53px : 45px;
                     text: item.label;
-                    font-size: item.kind == 4 ? 20px : 26px;
+                    font-size: item.kind == 4 ? Theme.small : Theme.body;
                     font-weight: item.kind == 4 || parent.focused ? 600 : 400;
                     letter-spacing: item.kind == 4 ? 0.6px : 0;
-                    color: item.kind == 4 ? Look.accent : parent.fg;
+                    color: item.kind == 4 ? Theme.accent : parent.fg;
                 }
                 if item.kind == 0: Switch {
                     x: parent.width - 56px - self.width;
@@ -411,12 +401,8 @@ export component HomeWindow inherits Window {
                     enabled: item.enabled;
                     focused: parent.focused;
                 }
-                if item.kind == 5 || row.arrows: Glyph {
+                if item.kind == 5 || row.arrows: Chevron {
                     x: parent.width - 56px - 22px;
-                    width: 22px;
-                    height: 22px;
-                    kind: 8;
-                    stroke-width: 2.5px;
                     ink: parent.fg2;
                 }
                 value := Line {
@@ -425,17 +411,13 @@ export component HomeWindow inherits Window {
                     width: item.kind == 0 ? 150px : item.kind == 3 ? 255px : 210px;
                     horizontal-alignment: right;
                     overflow: elide;
-                    baseline: 47px;
+                    baseline: 44px;
                     text: item.value;
-                    font-size: item.kind == 0 ? 20px : 24px;
+                    font-size: item.kind == 0 ? Theme.small : Theme.note;
                     color: parent.fg2;
                 }
-                if row.arrows: Glyph {
+                if row.arrows: Chevron {
                     x: parent.width - 90px - min(value.width, value.preferred-width) - 12px - 22px;
-                    width: 22px;
-                    height: 22px;
-                    kind: 8;
-                    stroke-width: 2.5px;
                     ink: parent.fg2;
                     transform-rotation: 180deg;
                 }
@@ -446,24 +428,22 @@ export component HomeWindow inherits Window {
     // A menu of options for a tile or a running app.
     Layer {
         shown: root.menu-open;
-        Rectangle {
-            background: #00000090;
-        }
+        Scrim { }
         Rectangle {
             property <length> top: root.menu-info.length == 0 ? 88px : 104px + root.menu-info.length * 44px;
             width: root.menu-info.length == 0 ? 560px : 960px;
-            height: self.top + 24px + min(12, root.menu.length) * 60px;
-            border-radius: 20px;
-            background: Look.panel;
+            height: self.top + 12px + min(12, root.menu.length) * Theme.menu-pitch;
+            border-radius: Theme.panel-radius;
+            background: Theme.panel;
             border-width: 1px;
-            border-color: Look.line;
+            border-color: Theme.line;
             Line {
                 x: 40px;
                 width: parent.width - 80px;
                 overflow: elide;
                 baseline: 62px;
                 text: root.menu-title;
-                font-size: 30px;
+                font-size: Theme.lead;
                 font-weight: 600;
             }
             for line[index] in root.menu-info: Rectangle {
@@ -474,8 +454,8 @@ export component HomeWindow inherits Window {
                     width: 180px;
                     baseline: 32px;
                     text: line.name;
-                    font-size: 22px;
-                    color: white.with-alpha(0.6);
+                    font-size: Theme.note;
+                    color: Theme.dim;
                 }
                 Line {
                     x: 220px;
@@ -483,27 +463,17 @@ export component HomeWindow inherits Window {
                     overflow: elide;
                     baseline: 32px;
                     text: line.value;
-                    font-size: 22px;
+                    font-size: Theme.note;
                 }
             }
-            for item[index] in root.menu: Rectangle {
-                x: 20px;
-                y: parent.top + (index - max(0, root.menu-index - 11)) * 60px;
-                visible: self.y >= parent.top && self.y < parent.height - 24px;
-                width: parent.width - 40px;
-                height: 54px;
-                border-radius: 12px;
-                background: index == root.menu-index ? white : transparent;
-                Line {
-                    x: 20px;
-                    width: parent.width - 40px;
-                    overflow: elide;
-                    baseline: 36px;
-                    text: item.label;
-                    font-size: 24px;
-                    font-weight: index == root.menu-index ? 600 : 400;
-                    color: index == root.menu-index ? Look.ink : white.with-alpha(item.enabled ? 1 : 0.5);
-                }
+            for item[index] in root.menu: MenuRow {
+                x: 16px;
+                y: parent.top + (index - max(0, root.menu-index - 11)) * Theme.menu-pitch;
+                visible: self.y >= parent.top && self.y < parent.height - 12px;
+                width: parent.width - 32px;
+                text: item.label;
+                enabled: item.enabled;
+                focused: index == root.menu-index;
             }
         }
     }
@@ -534,59 +504,38 @@ export component HomeWindow inherits Window {
             accept
         }
         // The rename dialog is a child of the scope, so the keys that the text field does not use come here.
-        if root.rename-open: Rectangle {
-            background: #00000090;
+        if root.rename-open: Scrim {
             Rectangle {
                 // The keyboard of the TV covers the lowest 432 px.
                 y: (parent.height - 432px - self.height) / 2;
                 width: 760px;
-                height: root.rename-hint == "" ? 224px : 284px;
-                border-radius: 20px;
-                background: Look.panel;
+                height: root.rename-hint == "" ? 224px : 268px;
+                border-radius: Theme.panel-radius;
+                background: Theme.panel;
                 border-width: 1px;
-                border-color: Look.line;
+                border-color: Theme.line;
                 Line {
                     x: 40px;
                     baseline: 62px;
                     text: root.rename-title;
-                    font-size: 30px;
+                    font-size: Theme.lead;
                     font-weight: 600;
                 }
-                Rectangle {
+                Field {
                     x: 40px;
-                    y: 100px;
+                    y: 96px;
                     width: parent.width - 80px;
-                    height: 72px;
-                    border-radius: 12px;
-                    background: #ffffff1a;
-                    border-width: 3px;
-                    border-color: white;
-                    if root.rename-hint != "": Line {
-                        x: 0;
-                        y: parent.height + 24px;
-                        width: parent.width;
-                        text: root.rename-hint;
-                        font-size: 22px;
-                        color: Look.faint;
-                    }
-                    input := TextInput {
-                        x: 20px;
-                        width: parent.width - 40px;
-                        text <=> root.rename-text;
-                        font-family: Look.font;
-                        font-size: 30px;
-                        color: white;
-                        single-line: true;
-                        vertical-alignment: center;
-                        accepted => {
-                            root.renamed(self.text);
-                        }
-                        init => {
-                            // Slint limits the offset to the end of the text.
-                            self.set-selection-offsets(1000000, 1000000);
-                            self.focus();
-                        }
-                    }
+                    text <=> root.rename-text;
+                    accepted(text) => { root.renamed(text); }
+                }
+                if root.rename-hint != "": Label {
+                    x: 40px;
+                    y: 200px;
+                    height: 36px;
+                    width: parent.width - 80px;
+                    text: root.rename-hint;
+                    font-size: Theme.note;
+                    color: Theme.dim;
                 }
             }
         }

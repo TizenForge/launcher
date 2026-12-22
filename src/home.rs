@@ -7,7 +7,7 @@ use crate::saved::{self, Outcome, PREFIX};
 use crate::service::{Home as HomeState, Service};
 use crate::settings::{CardSize, ClockFormat, ClockSize, Layout, Loaded, Settings, Sort};
 use crate::wallpaper::{self, Wallpaper};
-use crate::{Card, HomeWindow, InfoLine, KeyHint, Look, MenuItem, SettingRow};
+use crate::{Card, Hint, HomeWindow, InfoLine, MenuItem, SettingRow, Theme};
 use slint::{ComponentHandle, Image, ModelRc, SharedString, VecModel};
 use std::collections::{HashMap, HashSet};
 use std::path::PathBuf;
@@ -569,20 +569,14 @@ impl Launcher {
 
     fn apply_style(&mut self) {
         let s = &self.settings;
-        let look = self.ui.global::<Look>();
+        let theme = self.ui.global::<Theme>();
         let time = |ms: i64| if s.reduced_motion { 0 } else { ms };
-        look.set_focus(time(160));
-        look.set_scroll(time(220));
-
-        look.set_slide(time(240));
+        theme.set_focus(time(160));
+        theme.set_scroll(time(220));
+        theme.set_slide(time(240));
         self.ui.set_columns(s.size.columns() as i32);
         self.ui.set_clock(s.clock_size as i32);
         self.ui.set_grid(s.layout == Layout::Grid);
-    }
-
-    fn apply_theme(&self, theme: wallpaper::Theme) {
-        let look = self.ui.global::<Look>();
-        look.set_accent(theme.accent);
     }
 
     fn apply_look(&mut self) {
@@ -613,6 +607,10 @@ impl Launcher {
             // A missing or damaged wallpaper gives the default wallpaper.
             let error = result.as_ref().err().cloned();
             let result = if error.is_some() { Wallpaper::BuiltIn(wallpaper::DEFAULT).load(&Default::default()) } else { result };
+            let result = result.map(|picture| {
+                let shade = wallpaper::shade(&picture);
+                (picture, shade)
+            });
             crate::send(move |launcher| {
                 if current.load(std::sync::atomic::Ordering::Relaxed) != generation {
                     return;
@@ -623,10 +621,10 @@ impl Launcher {
                         launcher.toast(if e == wallpaper::TOO_LARGE { wallpaper::TOO_LARGE } else { "Could not open this picture" });
                     }
                 }
-                if let Ok((picture, theme)) = result {
+                if let Ok((picture, shade)) = result {
+                    launcher.ui.set_shade(shade);
                     launcher.ui.set_wallpaper(Image::from_rgba8(picture));
                     launcher.ui.set_has_wallpaper(true);
-                    launcher.apply_theme(theme);
                 }
             });
         });
@@ -739,10 +737,10 @@ impl Launcher {
     }
 
     /// The key hints. They show only in a mode where a key does something else than usual, or on an empty screen.
-    fn hints(&self) -> Vec<KeyHint> {
-        let key = |key: &str, label: &str| KeyHint { key: key.into(), arrows: false, label: label.into() };
+    fn hints(&self) -> Vec<Hint> {
+        let key = |key: &str, label: &str| Hint { key: key.into(), label: label.into() };
         if self.moving {
-            let move_keys = if self.view == View::Home { KeyHint { arrows: true, ..key("", "Move") } } else { key("Arrows", "Move") };
+            let move_keys = key(if self.view == View::Home { "" } else { "Arrows" }, "Move");
             return vec![move_keys, key("OK", "Done")];
         }
         match self.view {

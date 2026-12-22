@@ -1,4 +1,5 @@
-import { Card, Look, Glyph } from "parts.slint";
+import { Theme } from "@tizenforge";
+import { Card, Look, Input } from "parts.slint";
 
 // The frame of each tile and card: the shadow, the focus ring and the clipped face. Its lines are at least 4 px wide,
 // because a thinner line blurs when the TV scales the frame to the panel. The shadow keeps one size, blur
@@ -71,11 +72,11 @@ export component Tile {
     in property <bool> lifted;
     in property <int> presses;
     property <float> f: root.focused || root.current ? 1 : 0;
-    animate f { duration: Look.focus; easing: ease-out; }
+    animate f { duration: Theme.focus; easing: ease-out; }
     property <float> ring: root.focused ? 1 : 0;
-    animate ring { duration: Look.focus; easing: ease-out; }
+    animate ring { duration: Theme.focus; easing: ease-out; }
     property <float> lift: root.lifted ? 1 : 0;
-    animate lift { duration: Look.focus; easing: ease-out; }
+    animate lift { duration: Theme.focus; easing: ease-out; }
     property <float> pulse: 0;
     animate pulse { duration: 120ms; easing: ease-out; }
     property <bool> banner: root.data.kind == 0 && root.data.banner && !root.data.renamed;
@@ -86,11 +87,11 @@ export component Tile {
     property <length> large-name: round(root.width * 0.108 / 1px) * 1px;
     property <length> word-name: floor(min(root.large-name / 1px, 40 * root.name-width / max(1px, word.preferred-width))) * 1px;
     property <length> name-size: root.word-name > root.small-name && lines.preferred-height <= root.word-name * 2.6 ? root.word-name : root.small-name;
-    property <color> ink: root.data.light ? Look.ink : white;
+    property <color> ink: root.data.light ? Theme.ink : white;
     z: root.f + 2 * root.lift;
 
     changed presses => {
-        if (root.focused && Look.focus > 0ms) {
+        if (root.focused && Theme.focus > 0ms) {
             root.pulse = 1;
             release.running = true;
         }
@@ -107,7 +108,7 @@ export component Tile {
     word := Text {
         visible: false;
         text: root.data.word;
-        font-family: Look.font;
+        font-family: Theme.font;
         font-size: 40px;
         font-weight: 600;
     }
@@ -115,7 +116,7 @@ export component Tile {
         visible: false;
         width: root.name-width;
         text: root.data.label;
-        font-family: Look.font;
+        font-family: Theme.font;
         font-size: root.word-name;
         font-weight: 600;
         wrap: word-wrap;
@@ -125,7 +126,7 @@ export component Tile {
         ring: root.ring;
         lift: root.lift;
         press: root.pulse;
-        ring-color: root.lifted ? Look.accent : white;
+        ring-color: root.lifted ? Theme.accent : white;
         Rectangle {
             background: root.data.face;
         }
@@ -162,7 +163,7 @@ export component Tile {
                     background: #ffffff30;
                     Text {
                         text: root.data.letter;
-                        font-family: Look.font;
+                        font-family: Theme.font;
                         font-size: root.mark * 0.46;
                         font-weight: 600;
                         color: white;
@@ -172,8 +173,7 @@ export component Tile {
                     size: root.mark * 0.8;
                     ink: root.ink;
                 }
-                if root.data.kind == 4: Glyph {
-                    kind: 2;
+                if root.data.kind == 4: Input {
                     width: root.mark * 0.9;
                     height: root.mark * 0.9;
                     stroke-width: 3px;
@@ -185,7 +185,7 @@ export component Tile {
                 alignment: center;
                 Text {
                     text: root.data.label;
-                    font-family: Look.font;
+                    font-family: Theme.font;
                     font-size: root.name-size;
                     font-weight: 600;
                     color: root.ink;
@@ -196,8 +196,8 @@ export component Tile {
                 }
                 if root.data.port != "": Text {
                     text: root.data.port;
-                    font-family: Look.font;
-                    color: Look.soft;
+                    font-family: Theme.font;
+                    color: Theme.soft;
                     font-size: 20px;
                 }
             }
@@ -215,7 +215,7 @@ export component Tile {
                 viewbox-width: 18;
                 viewbox-height: 14;
                 commands: "M2 7 L7 12 L16 2";
-                stroke: Look.ink;
+                stroke: Theme.ink;
                 stroke-width: 3px;
                 stroke-line-cap: round;
             }

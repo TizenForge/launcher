@@ -6,9 +6,9 @@
 
 The launcher opens Tizen apps, Android apps packaged by ATL, live TV and connected HDMI devices. You choose what stays on the dock. The launcher keeps playback history inside the apps and needs no internet connection.
 
-![The launcher with the First Snow wallpaper and six favorites](docs/home.jpg)
+![The launcher on the TV: a lake at night as the wallpaper, a large clock with the date, and a row of five apps. SmartTube has a white frame, because it has the focus](docs/home.jpg)
 
-*Screenshot from a Samsung S90C. App names and icons belong to their owners.*
+*The pictures show example data. App names and icons belong to their owners.*
 
 To install it, run `tizenforge setup`. The [setup guide](https://tizenforge.github.io/setup.html) shows the steps.
 
@@ -32,7 +32,7 @@ The Library shows five firmware apps: Apps, YouTube, My Contents, E-Manual and S
 
 ## Appearance
 
-![The live preview beside Settings](docs/settings.jpg)
+![Settings on the right, with the wallpaper, the layout, the favorites, the tile size and the clock. On the left, a small picture of the screen shows each change at once](docs/settings.jpg)
 
 The screen on the left shows your actual layout. Use Left and Right on a setting to see changes immediately. You can choose one wallpaper, or let the launcher rotate through all wallpapers. The launcher has 20 built-in wallpapers, and you can add your own. You can also show five to seven tiles per row. The time shows in the top bar, and you can choose a large clock with the date or no clock. The top bar also shows the network: the WiFi strength, Ethernet, an animation while the WiFi connects, or a crossed icon without a network. Left from the gear selects the network icon, and OK on it opens Samsung's network setup.
 
