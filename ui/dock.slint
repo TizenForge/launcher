@@ -1,0 +1,40 @@
+import { Card, Look, Line } from "parts.slint";
+import { Tile } from "card.slint";
+
+// The row of favorite apps at the bottom of Home.
+export component Dock {
+    in property <[Card]> cards;
+    in property <int> selected;
+    in property <bool> focused;
+    in property <bool> current;
+    in property <bool> editing;
+    in property <int> presses;
+    in property <int> columns;
+    property <length> tile-w: Look.tile(root.columns);
+    property <length> tile-h: round(self.tile-w * 9 / 16 / 1px) * 1px;
+    property <length> step: self.tile-w + Look.gutter;
+    // The row moves only when the focus comes near its right end.
+    property <length> shift: clamp(root.selected - root.columns + 2, 0, max(0, root.cards.length - root.columns)) * self.step;
+    animate shift { duration: Look.scroll; easing: ease-out; }
+    out property <length> top: root.height - 102px - self.tile-h;
+
+    for card[index] in root.cards: Tile {
+        x: Look.margin + index * root.step - root.shift;
+        y: root.top;
+        width: root.tile-w;
+        height: root.tile-h;
+        visible: self.x < root.width + 40px && self.x + root.tile-w > -40px;
+        data: card;
+        focused: root.focused && index == root.selected;
+        current: root.current && index == root.selected;
+        lifted: root.editing && index == root.selected;
+        presses: root.presses;
+    }
+    if root.cards.length == 0: Line {
+        x: Look.margin;
+        baseline: root.top + root.tile-h / 2 + 8px;
+        text: "Press Down to open the Library and add apps to Home";
+        font-size: 24px;
+        color: Look.soft;
+    }
+}

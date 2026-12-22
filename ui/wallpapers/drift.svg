@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1600 900">
+<title>Drift</title>
+<defs><linearGradient id="sky" x1="0.5" y1="0" x2="0.77" y2="0.5"><stop offset="0.000" stop-color="#2d6ba3" stop-opacity="1"/><stop offset="0.333" stop-color="#4299d1" stop-opacity="1"/><stop offset="0.667" stop-color="#7cd1ce" stop-opacity="1"/><stop offset="1.000" stop-color="#8ed6d3" stop-opacity="1"/></linearGradient>
+<radialGradient id="glow" gradientUnits="userSpaceOnUse" cx="850" cy="23" r="739"><stop offset="0.000" stop-color="#ecfff5" stop-opacity=".92"/><stop offset="0.500" stop-color="#a3f8f6" stop-opacity=".4"/><stop offset="1.000" stop-color="#5abfd2" stop-opacity="0"/></radialGradient>
+<linearGradient id="dive" x1="0" y1="0.12" x2="0" y2="1"><stop offset="0.000" stop-color="#378cc2" stop-opacity="0"/><stop offset="0.620" stop-color="#2e74a4" stop-opacity=".89"/><stop offset="1.000" stop-color="#266292" stop-opacity="1"/></linearGradient>
+<linearGradient id="ray" x1="0" y1="0.1" x2="0" y2="0.7"><stop offset="0.000" stop-color="#ecfffe" stop-opacity=".46"/><stop offset="1.000" stop-color="#cbfcfb" stop-opacity="0"/></linearGradient>
+<linearGradient id="belly" x1="0" y1="0" x2="0.2" y2="0.95"><stop offset="0.000" stop-color="#377fb6" stop-opacity="1"/><stop offset="0.500" stop-color="#3c90bf" stop-opacity="1"/><stop offset="1.000" stop-color="#3475a9" stop-opacity="1"/></linearGradient></defs>
+<rect y="0" width="1600" height="900" fill="url(#sky)"/>
+<rect y="0" width="1600" height="900" fill="url(#glow)"/>
+<rect y="0" width="1600" height="900" fill="url(#dive)"/>
+<path fill="url(#ray)" d="M650 0H830L522 547H266ZM845 0H877L683 475H639ZM890 0H1150L1095 611H668ZM1159 0H1203L1230 531H1160Z" />
+<g transform="translate(1043 304) rotate(-10)" ><path fill="url(#belly)" d="M-298-124C-225-108-120-67-35-47Q-26-52-28-81Q-11-69-9-53Q0-60 12-55Q12-74 31-80Q26-51 49-46C148-67 227-105 306-128C252-98 218 7 125 21Q54 33 7 83Q5 160 60 253Q0 185-3 85Q-43 42-114 29C-222 12-248-99-298-124Z" /><path fill="#3074a8" d="M-299-124Q-181-75-158-33Q-260-103-299-124M306-128Q189-49 140-29Q185-82 306-128" /><path fill="#357bac" d="M-76 21Q-25 39-12 75L-64 61ZM75 15Q32 37 17 75L63 53Z" /></g>
+<g transform="translate(290 311) scale(0.8)" ><path fill="#3b81b4" d="M-31-13L-14-4Q8-18 29 0Q7 17-14 3L-32 14Z" /></g>
+<g transform="translate(367 347) scale(0.47)" ><path fill="#3b81b4" d="M-31-13L-14-4Q8-18 29 0Q7 17-14 3L-32 14Z" /></g>
+<g transform="translate(429 296) scale(0.83)" ><path fill="#3b81b4" d="M-31-13L-14-4Q8-18 29 0Q7 17-14 3L-32 14Z" /></g>
+<g transform="translate(348 269) scale(0.38)" ><path fill="#3b81b4" d="M-31-13L-14-4Q8-18 29 0Q7 17-14 3L-32 14Z" /></g>
+<g transform="translate(526 301) scale(0.55)" ><path fill="#3b81b4" d="M-31-13L-14-4Q8-18 29 0Q7 17-14 3L-32 14Z" /></g>
+<g transform="translate(492 244) scale(0.44)" ><path fill="#3b81b4" d="M-31-13L-14-4Q8-18 29 0Q7 17-14 3L-32 14Z" /></g>
+<g transform="translate(257 249) scale(0.42)" ><path fill="#3b81b4" d="M-31-13L-14-4Q8-18 29 0Q7 17-14 3L-32 14Z" /></g>
+<g transform="translate(575 285) scale(0.32)" ><path fill="#3b81b4" d="M-31-13L-14-4Q8-18 29 0Q7 17-14 3L-32 14Z" /></g>
+</svg>

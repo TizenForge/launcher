@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 64 64">
+  <title>TizenForge · launcher</title>
+  <rect rx="12" width="64" height="64" fill="#16181C"/>
+  <g fill="#FF591A">
+    <path fill-rule="evenodd" d="M10 31Q10 28 13 25.5L29 12Q32 9.5 35 12L51 25.5Q54 28 54 31V48Q54 52 50 52H36L48 37H43L31 52H27L39 37H34L22 52H14Q10 52 10 48Z"/>
+  </g>
+</svg>

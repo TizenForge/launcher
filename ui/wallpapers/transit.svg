@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1600 900">
+<title>Transit</title>
+<defs><linearGradient id="sky" x1="0" y1="0.2" x2="0.5" y2="1"><stop offset="0.000" stop-color="#31326e" stop-opacity="1"/><stop offset="0.500" stop-color="#4a4390" stop-opacity="1"/><stop offset="1.000" stop-color="#38376f" stop-opacity="1"/></linearGradient>
+<radialGradient id="halo" gradientUnits="userSpaceOnUse" cx="1025" cy="355" r="505"><stop offset="0.000" stop-color="#ffbf86" stop-opacity="1"/><stop offset="0.360" stop-color="#e59198" stop-opacity="1"/><stop offset="0.620" stop-color="#ad619a" stop-opacity=".62"/><stop offset="1.000" stop-color="#3f3c82" stop-opacity="0"/></radialGradient>
+<radialGradient id="planet" gradientUnits="userSpaceOnUse" cx="1150" cy="480" r="359"><stop offset="0.000" stop-color="#30326b" stop-opacity="1"/><stop offset="0.750" stop-color="#353576" stop-opacity="1"/><stop offset="0.925" stop-color="#4f438d" stop-opacity="1"/><stop offset="0.977" stop-color="#b7699a" stop-opacity="1"/><stop offset="1.000" stop-color="#ffd5a0" stop-opacity="1"/></radialGradient>
+<linearGradient id="near" x1="0" y1="0" x2="0" y2="1"><stop offset="0.000" stop-color="#353570" stop-opacity="1"/><stop offset="1.000" stop-color="#2f2e65" stop-opacity="1"/></linearGradient>
+<radialGradient id="corona" gradientUnits="userSpaceOnUse" cx="897" cy="226" r="121"><stop offset="0.000" stop-color="#fff4d9" stop-opacity="1"/><stop offset="0.220" stop-color="#ffe19a" stop-opacity=".55"/><stop offset="1.000" stop-color="#fd9b59" stop-opacity="0"/></radialGradient>
+<linearGradient id="rim" x1="0.1" y1="0.17" x2="0.18" y2="0.74"><stop offset="0.000" stop-color="#fff8d2" stop-opacity="1"/><stop offset="0.240" stop-color="#fca172" stop-opacity="1"/><stop offset="0.500" stop-color="#a867b1" stop-opacity="1"/><stop offset="0.680" stop-color="#56408c" stop-opacity="1"/><stop offset="1.000" stop-color="#353675" stop-opacity="1"/></linearGradient></defs>
+<rect y="0" width="1600" height="900" fill="url(#sky)"/>
+<path fill="none" stroke="#fffcf2" stroke-width="1" stroke-linecap="round" opacity="0.32" d="M469 584h.05M668 543h.05M9 568h.05M908 221h.05M1480 271h.05M511 317h.05M192 64h.05M315 192h.05M698 641h.05M52 211h.05M1562 383h.05M1031 611h.05M85 244h.05M700 158h.05M746 321h.05M241 635h.05M309 63h.05M1467 648h.05M1477 321h.05M587 161h.05M1381 484h.05M408 2h.05M275 408h.05M1578 194h.05M576 153h.05M961 195h.05M1166 357h.05M964 73h.05M494 7h.05M804 723h.05M1396 736h.05M368 622h.05M470 42h.05M934 25h.05M430 613h.05M686 415h.05M323 700h.05M628 471h.05M1243 87h.05M1550 703h.05M995 90h.05M336 60h.05M676 7h.05M1441 700h.05M39 113h.05M733 593h.05M309 29h.05M81 20h.05M131 73h.05M1550 314h.05M215 498h.05M717 626h.05M1595 306h.05M1130 360h.05M1540 183h.05M194 716h.05M879 379h.05M364 701h.05M1432 38h.05M998 14h.05M320 364h.05M217 456h.05M1005 672h.05M673 600h.05M1475 25h.05M142 217h.05"/>
+<path fill="none" stroke="#fffcf2" stroke-width="1.3" stroke-linecap="round" opacity="0.52" d="M889 236h.05M492 483h.05M212 303h.05M1344 337h.05M426 309h.05M1317 272h.05M1005 643h.05M1086 15h.05M656 320h.05M160 415h.05M55 238h.05M1111 621h.05M435 112h.05M913 211h.05M471 55h.05M1237 357h.05M29 707h.05M406 497h.05M918 524h.05M1019 557h.05M141 11h.05M1064 433h.05M930 187h.05M356 206h.05M965 592h.05M1239 387h.05M621 28h.05M1533 576h.05M214 273h.05M216 709h.05M1111 522h.05M1213 26h.05M1036 353h.05M1385 653h.05M379 140h.05M913 232h.05M43 50h.05M1230 95h.05M1456 202h.05M55 735h.05M690 94h.05M290 588h.05M340 246h.05M1164 444h.05M568 448h.05M1559 373h.05M1068 623h.05M557 19h.05M20 93h.05M1466 145h.05M1434 6h.05M1000 266h.05M297 19h.05M1217 307h.05M619 691h.05M1565 726h.05M272 230h.05M361 82h.05M116 573h.05"/>
+<path fill="none" stroke="#fffcf2" stroke-width="1.9" stroke-linecap="round" opacity="0.62" d="M671 367h.05M1344 228h.05M1099 376h.05M596 350h.05M566 109h.05M1033 458h.05M1057 362h.05M828 604h.05M1399 283h.05M1414 25h.05M117 124h.05M414 42h.05M294 606h.05M89 554h.05M520 285h.05M379 238h.05M1574 559h.05M258 271h.05M1160 497h.05"/>
+<path fill="none" stroke="#fffcf2" stroke-width="2.7" stroke-linecap="round" opacity="0.79" d="M968 529h.05"/>
+<rect y="0" width="1600" height="900" fill="url(#halo)"/>
+<g transform="translate(609 189) scale(0.54)" ><path fill="#fffbe3" d="M0-12Q.6-1 8 0Q.6 1 0 12Q-.6 1-8 0Q-.6-1 0-12" /></g>
+<g transform="translate(1442 398) scale(0.78)" ><path fill="#fffbe3" d="M0-12Q.6-1 8 0Q.6 1 0 12Q-.6 1-8 0Q-.6-1 0-12" /></g>
+<g transform="rotate(-17 1090 422)" ><ellipse cx="1090" cy="422" rx="840" ry="155" fill="none" stroke="#fdd7a9" opacity=".54" stroke-width="1.8"/></g>
+<circle cx="1149" cy="477" r="360" fill="url(#rim)" opacity="1"/>
+<circle cx="1154" cy="484" r="358" fill="url(#planet)" opacity="1"/>
+<rect y="0" width="1600" height="900" fill="url(#corona)"/>
+<path fill="none" stroke="#ffdaad" stroke-width="2" stroke-linecap="round" opacity="0.51" d="M377 744Q666 773 1420 484Q1538 438 1660 368"/>
+<circle cx="619" cy="577" r="45" fill="url(#rim)" opacity="1"/>
+<circle cx="613" cy="582" r="44" fill="#383673" opacity="1"/>
+<path fill="url(#near)" d="M0 845Q825 469 1600 685V910H0Z" />
+<path fill="none" stroke="#8487da" stroke-width="2" stroke-linecap="round" opacity="0.43" d="M0 845Q825 469 1600 685"/>
+</svg>

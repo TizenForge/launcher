@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1600 900">
+<title>Saffron</title>
+<defs><linearGradient id="night" x1="0" y1="0" x2="0.88" y2="0.18"><stop offset="0.000" stop-color="#753668" stop-opacity="1"/><stop offset="0.500" stop-color="#934075" stop-opacity="1"/><stop offset="1.000" stop-color="#7d386b" stop-opacity="1"/></linearGradient>
+<radialGradient id="pool" gradientUnits="userSpaceOnUse" cx="1110" cy="286" r="660"><stop offset="0.000" stop-color="#fb5a82" stop-opacity="1"/><stop offset="0.500" stop-color="#cf4480" stop-opacity=".64"/><stop offset="1.000" stop-color="#a4416f" stop-opacity="0"/></radialGradient>
+<linearGradient id="hem" x1="0.06" y1="0.12" x2="0.26" y2="0.94"><stop offset="0.000" stop-color="#ffca74" stop-opacity="1"/><stop offset="0.260" stop-color="#fd7571" stop-opacity="1"/><stop offset="0.500" stop-color="#d94382" stop-opacity="1"/><stop offset="0.780" stop-color="#933976" stop-opacity="1"/><stop offset="1.000" stop-color="#76396c" stop-opacity="1"/></linearGradient>
+<linearGradient id="satin" x1="0.14" y1="0.12" x2="0.31" y2="0.91"><stop offset="0.000" stop-color="#fff3b7" stop-opacity="1"/><stop offset="0.140" stop-color="#fdaf5a" stop-opacity="1"/><stop offset="0.300" stop-color="#fd7b6b" stop-opacity="1"/><stop offset="0.500" stop-color="#fc5772" stop-opacity="1"/><stop offset="0.750" stop-color="#ae3d77" stop-opacity="1"/><stop offset="1.000" stop-color="#82356f" stop-opacity="1"/></linearGradient>
+<linearGradient id="shade" x1="0.1" y1="0.15" x2="0.22" y2="0.93"><stop offset="0.000" stop-color="#fe9f6f" stop-opacity="1"/><stop offset="0.180" stop-color="#fc7272" stop-opacity="1"/><stop offset="0.470" stop-color="#cb4373" stop-opacity="1"/><stop offset="0.760" stop-color="#85376f" stop-opacity="1"/><stop offset="1.000" stop-color="#723767" stop-opacity="1"/></linearGradient>
+<linearGradient id="fold" x1="0.08" y1="0.28" x2="0.18" y2="0.85"><stop offset="0.000" stop-color="#fa687f" stop-opacity="1"/><stop offset="0.160" stop-color="#ce4270" stop-opacity="1"/><stop offset="0.470" stop-color="#88366d" stop-opacity="1"/><stop offset="1.000" stop-color="#713667" stop-opacity="1"/></linearGradient></defs>
+<rect y="0" width="1600" height="900" fill="url(#night)"/>
+<rect y="0" width="1600" height="900" fill="url(#pool)"/>
+<path fill="url(#hem)" d="M-50 17C310 79 519 719 1052 368C1412 131 1405 99 1700 151V900H-50Z" />
+<path fill="url(#satin)" d="M-50 595C257 162 737 610 1031 304S1495 160 1660 135V941H-50Z" />
+<path fill="url(#shade)" d="M-60 247C338 175 326 792 1052 416S1520 211 1786 318L1625 925H-60Z" />
+<path fill="url(#fold)" d="M-50 402C291 284 430 724 953 554S1437 295 1670 474L1700 970H-50Z" />
+<path fill="none" stroke="#ffbc7d" stroke-width="1.8" stroke-linecap="round" opacity="0.48" d="M-50 247C338 175 326 792 1052 416S1520 211 1786 318"/>
+</svg>

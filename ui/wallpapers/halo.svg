@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1600 900">
+<title>Halo</title>
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0.86" y2="0.8"><stop offset="0.000" stop-color="#3f2f79" stop-opacity="1"/><stop offset="0.500" stop-color="#4b3b9e" stop-opacity="1"/><stop offset="1.000" stop-color="#403484" stop-opacity="1"/></linearGradient>
+<radialGradient id="glow" gradientUnits="userSpaceOnUse" cx="1162" cy="436" r="609"><stop offset="0.000" stop-color="#9d6cfc" stop-opacity=".8"/><stop offset="1.000" stop-color="#5434a5" stop-opacity="0"/></radialGradient>
+<linearGradient gradientUnits="userSpaceOnUse" id="ice" x1="-48" y1="-243" x2="-502" y2="243"><stop offset="0.000" stop-color="#27ebee" stop-opacity="1"/><stop offset="0.330" stop-color="#778dfa" stop-opacity="1"/><stop offset="0.680" stop-color="#7556fa" stop-opacity="1"/><stop offset="1.000" stop-color="#4837aa" stop-opacity="1"/></linearGradient>
+<linearGradient id="plum" x1="0.04" y1="0.05" x2="0.21" y2="0.96"><stop offset="0.000" stop-color="#ffc1c8" stop-opacity="1"/><stop offset="0.270" stop-color="#fe66d6" stop-opacity="1"/><stop offset="0.520" stop-color="#be59fb" stop-opacity="1"/><stop offset="1.000" stop-color="#4a349b" stop-opacity="1"/></linearGradient>
+<linearGradient id="inner" x1="0.42" y1="0.11" x2="0.87" y2="0.85"><stop offset="0.000" stop-color="#46358e" stop-opacity="1"/><stop offset="0.500" stop-color="#6a3cd9" stop-opacity="1"/><stop offset="1.000" stop-color="#ab58fc" stop-opacity="1"/></linearGradient>
+<linearGradient id="dark" x1="0" y1="0.44" x2="0" y2="1"><stop offset="0.000" stop-color="#443281" stop-opacity="0"/><stop offset="1.000" stop-color="#41317f" stop-opacity=".95"/></linearGradient></defs>
+<rect y="0" width="1600" height="900" fill="url(#sky)"/>
+<rect y="0" width="1600" height="900" fill="url(#glow)"/>
+<g transform="translate(1040 399) rotate(-27)" ><path fill="url(#ice)" d="M-594 0a594 243 0 1 0 1188 0a594 243 0 1 0-1188 0M-413 0a413 143 0 1 1 826 0a413 143 0 1 1-826 0" fill-rule="evenodd"/></g>
+<g transform="translate(1040 399) rotate(47)" ><path fill="url(#plum)" d="M-484 0a484 178 0 1 0 968 0a484 178 0 1 0-968 0M-345 0a345 109 0 1 1 690 0a345 109 0 1 1-690 0" fill-rule="evenodd"/></g>
+<g transform="translate(1040 399) rotate(-27)" ><path fill="url(#ice)" d="M-594 0a594 243 0 0 0 1188 0H413a413 143 0 0 1-826 0Z" /></g>
+<rect y="0" width="1600" height="900" fill="url(#dark)"/>
+</svg>

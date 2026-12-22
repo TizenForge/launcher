@@ -1,0 +1,224 @@
+import { Card, Look, Glyph } from "parts.slint";
+
+// The frame of each tile and card: the shadow, the focus ring and the clipped face. Its lines are at least 4 px wide,
+// because a thinner line blurs when the TV scales the frame to the panel. The shadow keeps one size, blur
+// and colour, so FemtoVG blurs it only once. Only the scale, the lift and the opacities animate.
+export component Frame {
+    in property <float> f;
+    in property <float> ring;
+    in property <float> lift;
+    in property <float> press;
+    in property <color> ring-color: white;
+    // Each side grows 9 px in both axes, so the edges of a focused tile stay on whole pixels. The TV doubles each pixel.
+    property <float> grow-x: 18px / max(1px, root.width);
+    property <float> grow-y: 18px / max(1px, root.height);
+    width: 100%;
+    height: 100%;
+
+    Rectangle {
+        y: -24px * root.lift;
+        transform-scale-x: 1 + root.grow-x * root.f - 0.04 * root.press;
+        transform-scale-y: 1 + root.grow-y * root.f - 0.04 * root.press;
+        Rectangle {
+            border-radius: Look.radius;
+            // A shadow needs a fill. The face covers this one.
+            background: black;
+            drop-shadow-offset-y: 6px;
+            drop-shadow-blur: 18px;
+            drop-shadow-color: #00000070;
+            opacity: 0.5 + 0.5 * root.f;
+        }
+        if root.ring > 0.01: Rectangle {
+            x: -9px;
+            y: -9px;
+            width: parent.width + 18px;
+            height: parent.height + 18px;
+            border-radius: Look.radius + 9px;
+            border-width: 4px;
+            border-color: root.ring-color;
+            opacity: root.ring;
+        }
+        Rectangle {
+            border-radius: Look.radius;
+            clip: true;
+            @children
+        }
+    }
+}
+
+component FolderMark {
+    in property <length> size;
+    in property <color> ink: white;
+    width: root.size;
+    height: root.size;
+    for i in 4: Rectangle {
+        x: mod(i, 2) * root.size * 0.55;
+        y: floor(i / 2) * root.size * 0.55;
+        width: root.size * 0.45;
+        height: root.size * 0.45;
+        border-radius: root.size * 0.1;
+        background: root.ink.with-alpha(0.9 - 0.2 * i);
+    }
+}
+
+// An app or a folder as a 16:9 tile: the logo and the name on the solid colour of the app. Only a banner fills the tile
+// with its own art. Each tile carries its name, and no name shows below a tile.
+export component Tile {
+    in property <Card> data;
+    in property <bool> focused;
+    // Behind a panel the tile keeps its size, and only the ring goes.
+    in property <bool> current;
+    in property <bool> lifted;
+    in property <int> presses;
+    property <float> f: root.focused || root.current ? 1 : 0;
+    animate f { duration: Look.focus; easing: ease-out; }
+    property <float> ring: root.focused ? 1 : 0;
+    animate ring { duration: Look.focus; easing: ease-out; }
+    property <float> lift: root.lifted ? 1 : 0;
+    animate lift { duration: Look.focus; easing: ease-out; }
+    property <float> pulse: 0;
+    animate pulse { duration: 120ms; easing: ease-out; }
+    property <bool> banner: root.data.kind == 0 && root.data.banner && !root.data.renamed;
+    property <length> mark: round(root.height * 0.48 / 1px) * 1px;
+    // The name uses the large size when its longest word fits and the name needs at most two lines.
+    property <length> name-width: round(root.width * 0.92 / 1px) * 1px - root.mark - 2 * round(root.width * 0.045 / 1px) * 1px;
+    property <length> small-name: max(20px, round(root.width * 0.086 / 1px) * 1px);
+    property <length> large-name: round(root.width * 0.108 / 1px) * 1px;
+    property <length> word-name: floor(min(root.large-name / 1px, 40 * root.name-width / max(1px, word.preferred-width))) * 1px;
+    property <length> name-size: root.word-name > root.small-name && lines.preferred-height <= root.word-name * 2.6 ? root.word-name : root.small-name;
+    property <color> ink: root.data.light ? Look.ink : white;
+    z: root.f + 2 * root.lift;
+
+    changed presses => {
+        if (root.focused && Look.focus > 0ms) {
+            root.pulse = 1;
+            release.running = true;
+        }
+    }
+    release := Timer {
+        interval: 100ms;
+        running: false;
+        triggered => {
+            root.pulse = 0;
+            self.running = false;
+        }
+    }
+
+    word := Text {
+        visible: false;
+        text: root.data.word;
+        font-family: Look.font;
+        font-size: 40px;
+        font-weight: 600;
+    }
+    lines := Text {
+        visible: false;
+        width: root.name-width;
+        text: root.data.label;
+        font-family: Look.font;
+        font-size: root.word-name;
+        font-weight: 600;
+        wrap: word-wrap;
+    }
+    Frame {
+        f: root.f;
+        ring: root.ring;
+        lift: root.lift;
+        press: root.pulse;
+        ring-color: root.lifted ? Look.accent : white;
+        Rectangle {
+            background: root.data.face;
+        }
+        if root.banner: Image {
+            width: parent.width;
+            height: parent.height;
+            source: root.data.icon;
+            image-fit: cover;
+        }
+        if !root.banner: Rectangle {
+            border-radius: Look.radius;
+            border-width: 2px;
+            border-color: root.data.light ? #ffffff50 : #ffffff1c;
+            slot := Rectangle {
+                x: round(parent.width * 0.08 / 1px) * 1px;
+                width: root.mark;
+                height: root.mark;
+                if root.data.kind == 0 && root.data.has-icon: Rectangle {
+                    // Equal areas make a wide logo and a tall logo look equally large.
+                    width: min(root.mark * 1.12, root.mark * sqrt(root.data.aspect));
+                    height: min(root.mark * 1.12, self.width / root.data.aspect);
+                    border-radius: root.data.whole ? root.mark * 0.22 : 0px;
+                    clip: root.data.whole;
+                    Image {
+                        width: parent.width;
+                        height: parent.height;
+                        source: root.data.icon;
+                        image-fit: contain;
+                        image-rendering: smooth;
+                    }
+                }
+                if root.data.kind == 0 && !root.data.has-icon: Rectangle {
+                    border-radius: root.mark / 2;
+                    background: #ffffff30;
+                    Text {
+                        text: root.data.letter;
+                        font-family: Look.font;
+                        font-size: root.mark * 0.46;
+                        font-weight: 600;
+                        color: white;
+                    }
+                }
+                if root.data.kind == 1: FolderMark {
+                    size: root.mark * 0.8;
+                    ink: root.ink;
+                }
+                if root.data.kind == 4: Glyph {
+                    kind: 2;
+                    width: root.mark * 0.9;
+                    height: root.mark * 0.9;
+                    stroke-width: 3px;
+                }
+            }
+            VerticalLayout {
+                x: slot.x + root.mark + round(parent.width * 0.045 / 1px) * 1px;
+                width: root.name-width;
+                alignment: center;
+                Text {
+                    text: root.data.label;
+                    font-family: Look.font;
+                    font-size: root.name-size;
+                    font-weight: 600;
+                    color: root.ink;
+                    wrap: word-wrap;
+                    overflow: elide;
+                    min-height: 0px;
+                    max-height: self.font-size * 2.6;
+                }
+                if root.data.port != "": Text {
+                    text: root.data.port;
+                    font-family: Look.font;
+                    color: Look.soft;
+                    font-size: 20px;
+                }
+            }
+        }
+        if root.data.checked: Rectangle {
+            x: parent.width - 46px;
+            y: 12px;
+            width: 34px;
+            height: 34px;
+            border-radius: 17px;
+            background: white;
+            Path {
+                width: 18px;
+                height: 14px;
+                viewbox-width: 18;
+                viewbox-height: 14;
+                commands: "M2 7 L7 12 L16 2";
+                stroke: Look.ink;
+                stroke-width: 3px;
+                stroke-line-cap: round;
+            }
+        }
+    }
+}

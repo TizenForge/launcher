@@ -1,0 +1,7 @@
+target/
+result*
+*.tpk
+/.idea/
+/.cargo/config.toml
+/preview/Cargo.lock
+__pycache__/

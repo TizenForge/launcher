@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1600 900">
+<title>Eclipse</title>
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0.84" y2="0.99"><stop offset="0.000" stop-color="#1d162a" stop-opacity="1"/><stop offset="0.500" stop-color="#291c31" stop-opacity="1"/><stop offset="1.000" stop-color="#1c162b" stop-opacity="1"/></linearGradient>
+<radialGradient id="flare" gradientUnits="userSpaceOnUse" cx="924" cy="211" r="397"><stop offset="0.000" stop-color="#fff4c6" stop-opacity="1"/><stop offset="0.125" stop-color="#fd9249" stop-opacity="1"/><stop offset="0.320" stop-color="#df3c29" stop-opacity=".56"/><stop offset="0.600" stop-color="#581633" stop-opacity=".2"/><stop offset="1.000" stop-color="#420e34" stop-opacity="0"/></radialGradient>
+<radialGradient id="arc" gradientUnits="userSpaceOnUse" cx="1100" cy="429" r="283"><stop offset="0.000" stop-color="#1e152c" stop-opacity="1"/><stop offset="0.940" stop-color="#221523" stop-opacity="1"/><stop offset="0.980" stop-color="#261622" stop-opacity="1"/><stop offset="0.996" stop-color="#592120" stop-opacity="1"/><stop offset="1.000" stop-color="#ffd387" stop-opacity="1"/></radialGradient>
+<linearGradient id="shadow" x1="0.24" y1="0.21" x2="0.3" y2="0.8"><stop offset="0.000" stop-color="#1b1533" stop-opacity="0"/><stop offset="1.000" stop-color="#1e152e" stop-opacity=".96"/></linearGradient>
+<radialGradient id="edge" gradientUnits="userSpaceOnUse" cx="921" cy="210" r="94"><stop offset="0.000" stop-color="#fffcee" stop-opacity="1"/><stop offset="0.090" stop-color="#fff6b4" stop-opacity=".89"/><stop offset="0.310" stop-color="#fd9a3c" stop-opacity=".44"/><stop offset="1.000" stop-color="#fd502f" stop-opacity="0"/></radialGradient></defs>
+<rect y="0" width="1600" height="900" fill="url(#sky)"/>
+<path fill="none" stroke="#fffcf2" stroke-width="1" stroke-linecap="round" opacity="0.32" d="M1532 132h.05M438 437h.05M882 57h.05M399 44h.05M799 407h.05M756 397h.05M793 450h.05M161 437h.05M1239 61h.05M126 11h.05M91 290h.05M83 330h.05M310 94h.05M1180 493h.05M1378 531h.05M15 318h.05M770 27h.05M103 583h.05M1570 573h.05M71 224h.05M811 474h.05M1497 482h.05M290 319h.05M1445 536h.05M560 215h.05M102 374h.05M412 533h.05M488 285h.05M1232 16h.05M488 175h.05M649 88h.05M1474 485h.05M1171 173h.05M206 117h.05M1521 7h.05"/>
+<path fill="none" stroke="#fffcf2" stroke-width="1.3" stroke-linecap="round" opacity="0.52" d="M111 252h.05M1401 29h.05M1315 539h.05M178 393h.05M340 236h.05M1356 157h.05M923 488h.05M276 553h.05M470 183h.05M112 470h.05M282 52h.05M298 303h.05M871 247h.05M1368 555h.05M709 158h.05M1407 184h.05M531 312h.05M807 251h.05M58 344h.05M841 534h.05"/>
+<path fill="none" stroke="#fffcf2" stroke-width="1.9" stroke-linecap="round" opacity="0.62" d="M723 151h.05M1581 448h.05M416 328h.05M1124 374h.05M715 265h.05M1430 169h.05M1048 129h.05M307 24h.05M1398 125h.05M628 525h.05M1044 13h.05M315 16h.05M1213 534h.05"/>
+<path fill="none" stroke="#fffcf2" stroke-width="2.7" stroke-linecap="round" opacity="0.79" d="M1228 91h.05M671 20h.05"/>
+<rect y="0" width="1600" height="900" fill="url(#flare)"/>
+<circle cx="1100" cy="429" r="283" fill="url(#arc)" opacity="1"/>
+<rect y="0" width="1600" height="900" fill="url(#shadow)"/>
+<path fill="none" stroke="#fff7cf" stroke-width="3.3" stroke-linecap="round" opacity="1" d="M849 298A283 283 0 0 1 1014 159.4"/>
+<rect y="0" width="1600" height="900" fill="url(#edge)"/>
+</svg>

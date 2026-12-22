@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1600 900">
+<title>Loggia</title>
+<defs><linearGradient id="stone" x1="0.13" y1="0" x2="1" y2="0.54"><stop offset="0.000" stop-color="#985685" stop-opacity="1"/><stop offset="0.500" stop-color="#e27e7d" stop-opacity="1"/><stop offset="1.000" stop-color="#fdac71" stop-opacity="1"/></linearGradient>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0.000" stop-color="#ac70b8" stop-opacity="1"/><stop offset="0.400" stop-color="#fc8e89" stop-opacity="1"/><stop offset="0.670" stop-color="#ffd787" stop-opacity="1"/><stop offset="1.000" stop-color="#fe8f82" stop-opacity="1"/></linearGradient>
+<linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0.000" stop-color="#fc8486" stop-opacity="1"/><stop offset="0.500" stop-color="#ab65a7" stop-opacity="1"/><stop offset="1.000" stop-color="#825798" stop-opacity="1"/></linearGradient>
+<linearGradient id="inner" x1="0" y1="0" x2="1" y2="0.26"><stop offset="0.000" stop-color="#825086" stop-opacity="1"/><stop offset="0.500" stop-color="#ba6489" stop-opacity="1"/><stop offset="1.000" stop-color="#f27c75" stop-opacity="1"/></linearGradient>
+<linearGradient id="floor" x1="0" y1="0" x2="0" y2="0.88"><stop offset="0.000" stop-color="#f49b7d" stop-opacity="1"/><stop offset="0.500" stop-color="#ad5a8b" stop-opacity="1"/><stop offset="1.000" stop-color="#835187" stop-opacity="1"/></linearGradient>
+<linearGradient id="shadow" x1="0" y1="0" x2="0.34" y2="0.9"><stop offset="0.000" stop-color="#895284" stop-opacity="1"/><stop offset="1.000" stop-color="#76467c" stop-opacity="1"/></linearGradient></defs>
+<rect y="0" width="1600" height="900" fill="url(#sky)"/>
+<circle cx="1090" cy="351" r="90" fill="#ffe092" opacity="1"/>
+<path fill="#ea7684" d="M0 312C671 438 813 368 931 435S1166 465 1323 396S1540 425 1600 426V530H0Z" />
+<rect y="470" width="1600" height="430" fill="url(#sea)"/>
+<path fill="none" stroke="#ffc38d" stroke-width="3" stroke-linecap="round" opacity="0.84" d="M721 475H1376M1013 486H1138M1070 500H1157M1022 520H1116M1056 541H1192"/>
+<path fill="url(#inner)" d="M0 0H1600V640H1292V341A244 244 0 0 0 804 341V640H0Z" />
+<path fill="url(#stone)" d="M0 0H1600V640H1404V355A300 300 0 0 0 804 355V640H0Z" />
+<path fill="url(#shadow)" d="M0 0H468Q226 130 226 384V640H0ZM440 0H619L443 636H150V342Q177 97 440 0Z" />
+<path fill="#f99a78" d="M443 638L619 0H804V638Z" opacity=".28"/>
+<rect y="640" width="1600" height="260" fill="url(#floor)"/>
+<path fill="url(#shadow)" d="M0 640H804L371 900H0ZM1600 640H1292L904 900H1600Z" />
+<path fill="#b66185" d="M1404 640H1600V574H1404ZM0 640H804V591H0Z" />
+<g transform="translate(975 251) scale(0.66)" ><path fill="#99598d" d="M-27-8Q-12-10 0-1Q9-16 30-16Q10-11 1 5Q-11-6-27-8Z" /></g>
+<g transform="translate(1032 220) scale(0.43)" ><path fill="#99598d" d="M-27-8Q-12-10 0-1Q9-16 30-16Q10-11 1 5Q-11-6-27-8Z" /></g>
+</svg>

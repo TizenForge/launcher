@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1600 900">
+<title>Sounding</title>
+<defs><linearGradient id="sea" x1="0" y1="0.03" x2="0.87" y2="0.82"><stop offset="0.000" stop-color="#36429f" stop-opacity="1"/><stop offset="0.333" stop-color="#4954d5" stop-opacity="1"/><stop offset="0.667" stop-color="#4861e8" stop-opacity="1"/><stop offset="1.000" stop-color="#354199" stop-opacity="1"/></linearGradient>
+<radialGradient id="v" gradientUnits="userSpaceOnUse" cx="1110" cy="416" r="713"><stop offset="0.000" stop-color="#be89fe" stop-opacity="1"/><stop offset="0.500" stop-color="#5f62fd" stop-opacity=".84"/><stop offset="1.000" stop-color="#404fb9" stop-opacity="0"/></radialGradient>
+<linearGradient id="deep" x1="0" y1="0.16" x2="0" y2="1"><stop offset="0.000" stop-color="#363e9c" stop-opacity="0"/><stop offset="1.000" stop-color="#313796" stop-opacity=".74"/></linearGradient></defs>
+<rect y="0" width="1600" height="900" fill="url(#sea)"/>
+<rect y="0" width="1600" height="900" fill="url(#v)"/>
+<path fill="none" stroke="#a5deff" stroke-width="2.2" stroke-linecap="round" opacity="0.42" d="M-8 140C455 685 694 500 1100 316S1505 249 1630 236"/>
+<path fill="none" stroke="#a5deff" stroke-width="2.2" stroke-linecap="round" opacity="0.51" d="M-8 162C455 657 694 528 1100 319S1505 268 1630 255"/>
+<path fill="none" stroke="#a5deff" stroke-width="2.2" stroke-linecap="round" opacity="0.59" d="M-8 183C455 628 694 557 1100 323S1505 288 1630 273"/>
+<path fill="none" stroke="#a5deff" stroke-width="2.2" stroke-linecap="round" opacity="0.67" d="M-8 205C455 600 694 585 1100 326S1505 307 1630 292"/>
+<path fill="none" stroke="#a5deff" stroke-width="2.2" stroke-linecap="round" opacity="0.75" d="M-8 226C455 571 694 613 1100 330S1505 326 1630 310"/>
+<path fill="none" stroke="#a5deff" stroke-width="2.2" stroke-linecap="round" opacity="0.81" d="M-8 248C455 543 694 641 1100 333S1505 346 1630 329"/>
+<path fill="none" stroke="#a5deff" stroke-width="2.2" stroke-linecap="round" opacity="0.87" d="M-8 269C455 514 694 670 1100 337S1505 365 1630 347"/>
+<path fill="none" stroke="#a5deff" stroke-width="2.2" stroke-linecap="round" opacity="0.91" d="M-8 291C455 486 694 698 1100 340S1505 384 1630 366"/>
+<path fill="none" stroke="#a5deff" stroke-width="2.2" stroke-linecap="round" opacity="0.95" d="M-8 312C455 457 694 726 1100 343S1505 403 1630 384"/>
+<path fill="none" stroke="#a5deff" stroke-width="2.2" stroke-linecap="round" opacity="0.97" d="M-8 334C455 429 694 754 1100 347S1505 423 1630 403"/>
+<path fill="none" stroke="#a5deff" stroke-width="2.2" stroke-linecap="round" opacity="0.98" d="M-8 355C455 400 694 783 1100 350S1505 442 1630 421"/>
+<path fill="none" stroke="#a5deff" stroke-width="2.2" stroke-linecap="round" opacity="0.98" d="M-8 377C455 372 694 811 1100 354S1505 461 1630 440"/>
+<path fill="none" stroke="#a5deff" stroke-width="2.2" stroke-linecap="round" opacity="0.97" d="M-8 398C455 343 694 839 1100 357S1505 481 1630 458"/>
+<path fill="none" stroke="#a5deff" stroke-width="2.2" stroke-linecap="round" opacity="0.94" d="M-8 420C455 315 694 867 1100 361S1505 500 1630 477"/>
+<path fill="none" stroke="#a5deff" stroke-width="2.2" stroke-linecap="round" opacity="0.90" d="M-8 441C455 286 694 896 1100 364S1505 519 1630 495"/>
+<path fill="none" stroke="#a5deff" stroke-width="2.2" stroke-linecap="round" opacity="0.86" d="M-8 463C455 258 694 924 1100 368S1505 539 1630 514"/>
+<path fill="none" stroke="#a5deff" stroke-width="2.2" stroke-linecap="round" opacity="0.80" d="M-8 484C455 229 694 952 1100 371S1505 558 1630 532"/>
+<path fill="none" stroke="#a5deff" stroke-width="2.2" stroke-linecap="round" opacity="0.73" d="M-8 506C455 201 694 980 1100 374S1505 577 1630 551"/>
+<path fill="none" stroke="#a5deff" stroke-width="2.2" stroke-linecap="round" opacity="0.66" d="M-8 527C455 172 694 1009 1100 378S1505 596 1630 569"/>
+<path fill="none" stroke="#a5deff" stroke-width="2.2" stroke-linecap="round" opacity="0.58" d="M-8 549C455 144 694 1037 1100 381S1505 616 1630 588"/>
+<path fill="none" stroke="#a5deff" stroke-width="2.2" stroke-linecap="round" opacity="0.49" d="M-8 570C455 115 694 1065 1100 385S1505 635 1630 606"/>
+<path fill="none" stroke="#a5deff" stroke-width="2.2" stroke-linecap="round" opacity="0.40" d="M-8 592C455 87 694 1093 1100 388S1505 654 1630 625"/>
+<path fill="none" stroke="#a5deff" stroke-width="2.2" stroke-linecap="round" opacity="0.31" d="M-8 613C455 58 694 1122 1100 392S1505 674 1630 643"/>
+<path fill="none" stroke="#a5deff" stroke-width="2.2" stroke-linecap="round" opacity="0.21" d="M-8 635C455 30 694 1150 1100 395S1505 693 1630 662"/>
+<rect y="0" width="1600" height="900" fill="url(#deep)"/>
+</svg>

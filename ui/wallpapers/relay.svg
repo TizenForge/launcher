@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1600 900">
+<title>Relay</title>
+<defs><linearGradient id="base" x1="0" y1="0" x2="0.6" y2="1"><stop offset="0.000" stop-color="#386673" stop-opacity="1"/><stop offset="0.500" stop-color="#325f6a" stop-opacity="1"/><stop offset="1.000" stop-color="#27505c" stop-opacity="1"/></linearGradient>
+<linearGradient id="dome" x1="0" y1="0" x2="0" y2="1"><stop offset="0.000" stop-color="#f9e3b2" stop-opacity="1"/><stop offset="1.000" stop-color="#f7b660" stop-opacity="1"/></linearGradient></defs>
+<rect y="0" width="1600" height="900" fill="url(#base)"/>
+<circle cx="1081" cy="285" r="164" fill="url(#dome)" opacity="1"/>
+<path fill="#325e68" d="M910 285H1248V462H910Z" />
+<path fill="none" stroke="#ebb871" stroke-width="20" stroke-linecap="round" opacity="1" d="M929 302h304"/>
+<path fill="none" stroke="#ebb871" stroke-width="17" stroke-linecap="round" opacity="1" d="M934 327h294"/>
+<path fill="none" stroke="#ebb871" stroke-width="14" stroke-linecap="round" opacity="1" d="M949 352h264"/>
+<path fill="none" stroke="#ebb871" stroke-width="11" stroke-linecap="round" opacity="1" d="M974 377h214"/>
+<path fill="none" stroke="#ebb871" stroke-width="8" stroke-linecap="round" opacity="1" d="M1009 402h144"/>
+<path fill="none" stroke="#ebb871" stroke-width="5" stroke-linecap="round" opacity="1" d="M1054 427h54"/>
+<path fill="none" stroke="#ed7959" stroke-width="38" stroke-linecap="round" opacity="1" d="M-120 202H532C768 202 755 485 970 485H1190C1420 485 1360 92 1740 128"/>
+<path fill="none" stroke="#fc945a" stroke-width="38" stroke-linecap="round" opacity="1" d="M-120 246H532C768 246 755 529 970 529H1190C1470 529 1398 132 1768 171"/>
+<path fill="none" stroke="#fbbd64" stroke-width="38" stroke-linecap="round" opacity="1" d="M-120 290H532C768 290 755 573 970 573H1190C1520 573 1436 172 1796 214"/>
+<path fill="none" stroke="#ffdfa2" stroke-width="38" stroke-linecap="round" opacity="1" d="M-120 334H532C768 334 755 617 970 617H1190C1570 617 1474 212 1824 257"/>
+<path fill="none" stroke="#91c9b3" stroke-width="38" stroke-linecap="round" opacity="1" d="M-120 378H532C768 378 755 661 970 661H1190C1620 661 1512 252 1852 300"/>
+<path fill="none" stroke="#58a6a4" stroke-width="38" stroke-linecap="round" opacity="1" d="M-120 422H532C768 422 755 705 970 705H1190C1670 705 1550 292 1880 343"/>
+<path fill="none" stroke="#428192" stroke-width="38" stroke-linecap="round" opacity="1" d="M-120 466H532C768 466 755 749 970 749H1190C1720 749 1588 332 1908 386"/>
+</svg>

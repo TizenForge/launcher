@@ -1,0 +1,594 @@
+import { Card, SettingRow, MenuItem, InfoLine, KeyHint, Look, Line, Glyph, Network, Switch, Layer, Pill, Hints } from "parts.slint";
+import { Tile } from "card.slint";
+import { Dock } from "dock.slint";
+export { Card, SettingRow, MenuItem, InfoLine, KeyHint, Look }
+
+// The views. Rust uses the same numbers.
+global View {
+    out property <int> home: 0;
+    out property <int> library: 1;
+    out property <int> settings: 2;
+    out property <int> switcher: 3;
+}
+
+export component HomeWindow inherits Window {
+    width: 1920px;
+    height: 1080px;
+    background: Look.shade;
+
+    in property <int> view;
+    // The Grid layout: the Library is the page behind the panels.
+    in property <bool> grid;
+    in property <int> presses;
+    in property <string> time;
+    in property <string> period;
+    // 0 no network, 1 WiFi, 2 Ethernet, 3 WiFi that is not connected yet, and the WiFi strength from 0 to 4.
+    in property <int> network;
+    in property <int> signal;
+    in property <string> date;
+    in property <string> notice;
+    in property <[KeyHint]> hints;
+    in property <string> toast;
+
+    in property <image> wallpaper;
+    in property <bool> has-wallpaper;
+
+    // The knobs of docs/design.md.
+    in property <int> columns: 6;
+    // 0 large, 1 small, 2 off
+    in property <int> clock;
+
+    in property <bool> gear;
+    in property <bool> wifi;
+    in property <bool> editing;
+
+    in property <[Card]> shelf;
+    in property <int> shelf-index;
+
+    in property <[Card]> library;
+    in property <int> library-index;
+    in property <string> library-title;
+    in property <string> library-note;
+
+    in property <[SettingRow]> settings;
+    in property <int> setting-index;
+    in property <string> panel-title;
+
+    in property <[Card]> recent;
+    in property <int> recent-index;
+    in property <string> recent-note;
+
+    in property <bool> menu-open;
+    in property <string> menu-title;
+    in property <[MenuItem]> menu;
+    // The lines between the title and the items.
+    in property <[InfoLine]> menu-info;
+    in property <int> menu-index;
+
+    in property <bool> rename-open;
+    in-out property <string> rename-text;
+    in property <string> rename-title: "Rename";
+    in property <string> rename-hint;
+
+    callback key(string, bool);
+    callback key-up(string);
+    callback renamed(string);
+
+    public function focus-keys() {
+        keys.focus();
+    }
+
+    property <bool> over: root.view == View.settings || root.view == View.switcher;
+    // The gear stays in one place, so the time next to it never moves.
+    property <bool> show-gear: root.view != View.switcher;
+    property <bool> library-base: root.view == View.library || (root.grid && root.view == View.settings);
+    property <bool> plain: !root.gear && !root.menu-open && !root.rename-open;
+    property <length> tile-w: Look.tile(root.columns);
+    property <length> tile-h: round(self.tile-w * 9 / 16 / 1px) * 1px;
+
+    property <float> customizing: root.view == View.settings ? 1 : 0;
+    animate customizing { duration: Look.slide; easing: ease-out; }
+    // Shrink the actual screen into a preview, including its wallpaper, tiles and clock.
+    Rectangle {
+        width: root.width;
+        height: root.height;
+        x: -320px * root.customizing;
+        transform-scale: 1 - 0.4 * root.customizing;
+        clip: true;
+        border-radius: 32px * root.customizing;
+        // The colour of the built-in picture until it is decoded.
+        if !root.has-wallpaper: Rectangle {
+            background: #3a4288;
+        }
+        if root.has-wallpaper: Image {
+            width: 100%;
+            height: 100%;
+            source: root.wallpaper;
+            image-fit: cover;
+        }
+        Layer {
+            shown: root.library-base;
+            Rectangle {
+                background: Look.shade.with-alpha(0.62);
+            }
+        }
+        // The status icons, the gear and the time share one pill, so they stay legible on a bright wallpaper.
+        property <bool> top-time: root.view != View.switcher && root.clock != 2 && (root.clock == 1 || root.library-base);
+        time-probe := Text {
+            visible: false;
+            text: root.period == "" ? root.time : root.time + " " + root.period;
+            font-family: Look.font;
+            font-size: 36px;
+            font-weight: 600;
+        }
+        if root.show-gear: Rectangle {
+            property <length> icons: root.network >= 0 ? 136px : 72px;
+            x: root.width - Look.margin - self.width;
+            y: 54px;
+            width: self.icons + (top-time ? time-probe.preferred-width + 38px : 0px);
+            height: 72px;
+            border-radius: 36px;
+            background: Look.shade.with-alpha(0.6);
+            if top-time: Line {
+                x: parent.icons + 10px;
+                // The digits center on the pill.
+                baseline: 42px;
+                text: time-probe.text;
+                font-size: 36px;
+                font-weight: 600;
+            }
+            if root.network >= 0: Rectangle {
+                x: 0;
+                width: 72px;
+                height: 72px;
+                border-radius: 36px;
+                background: root.wifi ? white : transparent;
+                animate background { duration: Look.focus; easing: ease-out; }
+                Network {
+                    kind: root.network;
+                    bars: root.signal;
+                    ink: root.wifi ? Look.ink : white;
+                }
+            }
+            Rectangle {
+                x: parent.icons - self.width;
+                width: 72px;
+                height: 72px;
+                border-radius: 36px;
+                background: root.gear && !root.wifi ? white : transparent;
+                animate background { duration: Look.focus; easing: ease-out; }
+                Glyph {
+                    width: 34px;
+                    height: 34px;
+                    kind: 4;
+                    ink: root.gear && !root.wifi ? Look.ink : white;
+                }
+            }
+        }
+
+        Layer {
+            shown: !root.library-base && root.view != View.switcher;
+            if root.clock == 0: Rectangle {
+                Line {
+                    x: digits.x + 3px;
+                    baseline: digits.baseline + 3px;
+                    text: root.time;
+                    cache-rendering-hint: true;
+                    font-size: 132px;
+                    font-weight: 300;
+                    letter-spacing: -4px;
+                    color: #00000073;
+                }
+                digits := Line {
+                    x: Look.margin - 6px;
+                    baseline: dock.top - 136px;
+                    text: root.time;
+                    // The TV only supplies a stencil for large outlined glyphs in a cached layer.
+                    cache-rendering-hint: true;
+                    font-size: 132px;
+                    font-weight: 300;
+                    letter-spacing: -4px;
+                }
+                if root.period != "": Line {
+                    x: digits.x + digits.preferred-width + 22px;
+                    baseline: digits.baseline + 25px;
+                    text: root.period;
+                    font-size: 40px;
+                    font-weight: 400;
+                    letter-spacing: 1px;
+                    color: #00000073;
+                }
+                if root.period != "": Line {
+                    x: digits.x + digits.preferred-width + 20px;
+                    baseline: digits.baseline + 23px;
+                    text: root.period;
+                    font-size: 40px;
+                    font-weight: 400;
+                    letter-spacing: 1px;
+                }
+                Line {
+                    x: Look.margin + 2px;
+                    baseline: dock.top - 68px;
+                    text: root.date;
+                    font-size: 30px;
+                    color: #00000073;
+                }
+                Line {
+                    x: Look.margin;
+                    baseline: dock.top - 70px;
+                    text: root.date;
+                    font-size: 30px;
+                    color: #ffffffe0;
+                }
+            }
+            dock := Dock {
+                width: 100%;
+                height: 100%;
+                cards: root.shelf;
+                selected: root.shelf-index;
+                focused: root.view == View.home && root.plain;
+                current: root.view == View.settings;
+                editing: root.editing;
+                presses: root.presses;
+                columns: root.columns;
+            }
+        }
+
+        // Library: a grid with the tiles and the columns of the dock.
+        grid := Layer {
+            shown: root.library-base;
+            property <length> row-step: root.tile-h + Look.gutter;
+            property <int> rows: floor((root.height - 300px) / self.row-step);
+            property <int> total: ceil(root.library.length / root.columns);
+            property <length> top: root.library-title + root.library-note == "" ? 144px : root.columns == 7 ? 184px : 218px;
+            property <length> scroll: max(0, floor(root.library-index / root.columns) - self.rows + 1) * self.row-step;
+            animate scroll { duration: Look.scroll; easing: ease-out; }
+
+            Line {
+                x: Look.margin;
+                baseline: grid.top - 22px;
+                text: root.library-title;
+                font-size: 44px;
+                font-weight: 600;
+            }
+            Line {
+                x: Look.margin;
+                baseline: grid.top - 20px;
+                width: Look.row;
+                horizontal-alignment: right;
+                text: root.library-note;
+                font-size: 24px;
+                color: Look.soft;
+            }
+            Rectangle {
+                y: grid.top;
+                height: grid.rows * grid.row-step + 24px;
+                clip: true;
+                if grid.total > grid.rows: Rectangle {
+                    x: parent.width - 44px;
+                    width: 5px;
+                    height: grid.rows * grid.row-step - Look.gutter;
+                    border-radius: 3px;
+                    background: Look.line;
+                    Rectangle {
+                        width: parent.width;
+                        height: parent.height * grid.rows / grid.total;
+                        y: parent.height * grid.scroll / (grid.total * grid.row-step);
+                        border-radius: 3px;
+                        background: Look.soft;
+                    }
+                }
+                for card[index] in root.library: Tile {
+                    x: Look.margin + mod(index, root.columns) * (root.tile-w + Look.gutter);
+                    y: 28px + floor(index / root.columns) * grid.row-step - grid.scroll;
+                    width: root.tile-w;
+                    height: root.tile-h;
+                    visible: self.y + self.height > 0 && self.y < parent.height;
+                    data: card;
+                    focused: root.view == View.library && root.plain && index == root.library-index;
+                    current: root.view == View.settings && index == root.library-index;
+                    lifted: root.editing && index == root.library-index;
+                    presses: root.presses;
+                }
+            }
+        }
+
+        if root.customizing > 0: Rectangle {
+            border-radius: parent.border-radius;
+            border-width: 2px;
+            border-color: white.with-alpha(0.22 * root.customizing);
+        }
+    }
+
+    // The app switcher, after two presses of Home.
+    Layer {
+        shown: root.view == View.switcher;
+        property <length> card-w: 408px;
+        property <length> step: self.card-w + Look.gutter;
+        property <length> shift: clamp(root.recent-index - 2, 0, max(0, root.recent.length - 4)) * self.step;
+        animate shift { duration: Look.scroll; easing: ease-out; }
+        Rectangle {
+            background: @linear-gradient(180deg, Look.shade.with-alpha(0.55), Look.shade.with-alpha(0.8));
+        }
+        Line {
+            x: Look.margin;
+            baseline: 330px;
+            text: "Running apps";
+            font-size: 44px;
+            font-weight: 600;
+        }
+        Line {
+            x: Look.margin;
+            baseline: 372px;
+            text: root.recent-note;
+            font-size: 24px;
+            color: Look.soft;
+        }
+        for card[index] in root.recent: Tile {
+            x: Look.margin + index * parent.step - parent.shift;
+            y: 420px;
+            width: parent.card-w;
+            height: 230px;
+            data: card;
+            focused: index == root.recent-index && !root.menu-open;
+            presses: root.presses;
+        }
+    }
+
+    // Settings fades in beside the live preview. Text that slides over the dark panel looks blurred.
+    panel := Rectangle {
+        property <float> open: root.customizing;
+        property <length> row-h: 76px;
+        property <length> list-top: root.notice == "" ? 176px : 244px;
+        property <length> scroll: max(0, root.setting-index - 9) * self.row-h;
+        animate scroll { duration: Look.scroll; easing: ease-out; }
+        x: root.width - self.width;
+        width: 640px;
+        opacity: self.open;
+        visible: self.open > 0.01;
+        background: Look.panel;
+        Rectangle {
+            x: 0;
+            width: 1px;
+            background: Look.line;
+        }
+        Line {
+            x: 56px;
+            baseline: 126px;
+            text: root.panel-title;
+            font-size: 44px;
+            font-weight: 600;
+        }
+        Text {
+            x: 56px;
+            y: 156px;
+            width: parent.width - 112px;
+            text: root.notice;
+            font-family: Look.font;
+            font-size: 22px;
+            color: Look.accent;
+            wrap: word-wrap;
+        }
+        Rectangle {
+            y: panel.list-top;
+            height: parent.height - self.y - 40px;
+            clip: true;
+            for item[index] in root.settings: row := Rectangle {
+                property <bool> focused: index == root.setting-index && !root.menu-open;
+                property <color> fg: self.focused ? Look.ink : white.with-alpha(item.enabled ? 1 : 0.5);
+                property <color> fg2: self.focused ? #0b0f17c0 : white.with-alpha(item.enabled ? 0.72 : 0.4);
+                property <bool> arrows: item.kind == 1 && self.focused && item.enabled;
+                y: index * panel.row-h - panel.scroll;
+                height: panel.row-h;
+                visible: self.y > -panel.row-h && self.y < parent.height;
+                Rectangle {
+                    x: 32px;
+                    y: 5px;
+                    width: parent.width - 64px;
+                    height: parent.height - 10px;
+                    border-radius: 12px;
+                    background: parent.focused ? white : transparent;
+                }
+                if item.kind == 4 && item.label == "": Rectangle {
+                    width: parent.width - 112px;
+                    height: 1px;
+                    background: Look.line;
+                }
+                Line {
+                    x: 56px;
+                    width: item.kind == 4 || item.value == "" ? 460px : item.kind == 0 ? 320px : item.kind == 3 ? 250px : 246px;
+                    overflow: elide;
+                    baseline: item.kind == 4 ? 55px : 47px;
+                    text: item.label;
+                    font-size: item.kind == 4 ? 20px : 26px;
+                    font-weight: item.kind == 4 || parent.focused ? 600 : 400;
+                    letter-spacing: item.kind == 4 ? 0.6px : 0;
+                    color: item.kind == 4 ? Look.accent : parent.fg;
+                }
+                if item.kind == 0: Switch {
+                    x: parent.width - 56px - self.width;
+                    checked: item.checked;
+                    enabled: item.enabled;
+                    focused: parent.focused;
+                }
+                if item.kind == 5 || row.arrows: Glyph {
+                    x: parent.width - 56px - 22px;
+                    width: 22px;
+                    height: 22px;
+                    kind: 8;
+                    stroke-width: 2.5px;
+                    ink: parent.fg2;
+                }
+                value := Line {
+                    property <length> end: item.kind == 0 ? 134px : item.kind == 5 || row.arrows ? 90px : 56px;
+                    x: parent.width - self.end - self.width;
+                    width: item.kind == 0 ? 150px : item.kind == 3 ? 255px : 210px;
+                    horizontal-alignment: right;
+                    overflow: elide;
+                    baseline: 47px;
+                    text: item.value;
+                    font-size: item.kind == 0 ? 20px : 24px;
+                    color: parent.fg2;
+                }
+                if row.arrows: Glyph {
+                    x: parent.width - 90px - min(value.width, value.preferred-width) - 12px - 22px;
+                    width: 22px;
+                    height: 22px;
+                    kind: 8;
+                    stroke-width: 2.5px;
+                    ink: parent.fg2;
+                    transform-rotation: 180deg;
+                }
+            }
+        }
+    }
+
+    // A menu of options for a tile or a running app.
+    Layer {
+        shown: root.menu-open;
+        Rectangle {
+            background: #00000090;
+        }
+        Rectangle {
+            property <length> top: root.menu-info.length == 0 ? 88px : 104px + root.menu-info.length * 44px;
+            width: root.menu-info.length == 0 ? 560px : 960px;
+            height: self.top + 24px + min(12, root.menu.length) * 60px;
+            border-radius: 20px;
+            background: Look.panel;
+            border-width: 1px;
+            border-color: Look.line;
+            Line {
+                x: 40px;
+                width: parent.width - 80px;
+                overflow: elide;
+                baseline: 62px;
+                text: root.menu-title;
+                font-size: 30px;
+                font-weight: 600;
+            }
+            for line[index] in root.menu-info: Rectangle {
+                y: 80px + index * 44px;
+                height: 44px;
+                Line {
+                    x: 40px;
+                    width: 180px;
+                    baseline: 32px;
+                    text: line.name;
+                    font-size: 22px;
+                    color: white.with-alpha(0.6);
+                }
+                Line {
+                    x: 220px;
+                    width: 700px;
+                    overflow: elide;
+                    baseline: 32px;
+                    text: line.value;
+                    font-size: 22px;
+                }
+            }
+            for item[index] in root.menu: Rectangle {
+                x: 20px;
+                y: parent.top + (index - max(0, root.menu-index - 11)) * 60px;
+                visible: self.y >= parent.top && self.y < parent.height - 24px;
+                width: parent.width - 40px;
+                height: 54px;
+                border-radius: 12px;
+                background: index == root.menu-index ? white : transparent;
+                Line {
+                    x: 20px;
+                    width: parent.width - 40px;
+                    overflow: elide;
+                    baseline: 36px;
+                    text: item.label;
+                    font-size: 24px;
+                    font-weight: index == root.menu-index ? 600 : 400;
+                    color: index == root.menu-index ? Look.ink : white.with-alpha(item.enabled ? 1 : 0.5);
+                }
+            }
+        }
+    }
+
+    Rectangle {
+        y: root.height - 156px;
+        height: 56px;
+        Pill {
+            text: root.toast;
+        }
+    }
+    Rectangle {
+        y: root.height - 84px;
+        height: 56px;
+        Hints {
+            items: root.hints;
+        }
+    }
+
+    forward-focus: keys;
+    keys := FocusScope {
+        key-pressed(event) => {
+            root.key(event.text, event.repeat);
+            accept
+        }
+        key-released(event) => {
+            root.key-up(event.text);
+            accept
+        }
+        // The rename dialog is a child of the scope, so the keys that the text field does not use come here.
+        if root.rename-open: Rectangle {
+            background: #00000090;
+            Rectangle {
+                // The keyboard of the TV covers the lowest 432 px.
+                y: (parent.height - 432px - self.height) / 2;
+                width: 760px;
+                height: root.rename-hint == "" ? 224px : 284px;
+                border-radius: 20px;
+                background: Look.panel;
+                border-width: 1px;
+                border-color: Look.line;
+                Line {
+                    x: 40px;
+                    baseline: 62px;
+                    text: root.rename-title;
+                    font-size: 30px;
+                    font-weight: 600;
+                }
+                Rectangle {
+                    x: 40px;
+                    y: 100px;
+                    width: parent.width - 80px;
+                    height: 72px;
+                    border-radius: 12px;
+                    background: #ffffff1a;
+                    border-width: 3px;
+                    border-color: white;
+                    if root.rename-hint != "": Line {
+                        x: 0;
+                        y: parent.height + 24px;
+                        width: parent.width;
+                        text: root.rename-hint;
+                        font-size: 22px;
+                        color: Look.faint;
+                    }
+                    input := TextInput {
+                        x: 20px;
+                        width: parent.width - 40px;
+                        text <=> root.rename-text;
+                        font-family: Look.font;
+                        font-size: 30px;
+                        color: white;
+                        single-line: true;
+                        vertical-alignment: center;
+                        accepted => {
+                            root.renamed(self.text);
+                        }
+                        init => {
+                            // Slint limits the offset to the end of the text.
+                            self.set-selection-offsets(1000000, 1000000);
+                            self.focus();
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

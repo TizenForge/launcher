@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1600 900">
+<title>Tea Garden</title>
+<defs><linearGradient id="mist" x1="0" y1="0" x2="0" y2="1"><stop offset="0.000" stop-color="#448485" stop-opacity="1"/><stop offset="0.340" stop-color="#8ec0ac" stop-opacity="1"/><stop offset="0.560" stop-color="#fbe8bf" stop-opacity="1"/><stop offset="0.750" stop-color="#a2c6a9" stop-opacity="1"/><stop offset="1.000" stop-color="#4e928d" stop-opacity="1"/></linearGradient>
+<radialGradient id="glow" gradientUnits="userSpaceOnUse" cx="1030" cy="368" r="535"><stop offset="0.000" stop-color="#ffffcc" stop-opacity=".87"/><stop offset="1.000" stop-color="#fff2be" stop-opacity="0"/></radialGradient>
+<linearGradient id="far" x1="0" y1="0" x2="0" y2="1"><stop offset="0.000" stop-color="#76b2a3" stop-opacity="1"/><stop offset="1.000" stop-color="#b7cdb0" stop-opacity="1"/></linearGradient>
+<linearGradient id="near" x1="0" y1="0" x2="0" y2="1"><stop offset="0.000" stop-color="#4e9c93" stop-opacity="1"/><stop offset="1.000" stop-color="#86c0aa" stop-opacity="1"/></linearGradient>
+<linearGradient id="ridge" x1="0" y1="0" x2="0" y2="1"><stop offset="0.000" stop-color="#458c86" stop-opacity="1"/><stop offset="1.000" stop-color="#377576" stop-opacity="1"/></linearGradient>
+<linearGradient id="hill" x1="0" y1="0" x2="0" y2="1"><stop offset="0.000" stop-color="#539a87" stop-opacity="1"/><stop offset="0.610" stop-color="#3d7f7c" stop-opacity="1"/><stop offset="1.000" stop-color="#367472" stop-opacity="1"/></linearGradient></defs>
+<rect y="0" width="1600" height="900" fill="url(#mist)"/>
+<rect y="0" width="1600" height="900" fill="url(#glow)"/>
+<circle cx="1090" cy="330" r="86" fill="#fff6d2" opacity="1"/>
+<path fill="url(#far)" d="M0 488Q183 424 275 462C379 505 437 177 567 304S705 480 781 412S893 344 951 408S1092 500 1222 353S1382 473 1600 236V721H0Z" />
+<path fill="url(#near)" d="M0 320C227 399 170 128 321 225S425 637 689 494S853 426 993 512S1217 430 1328 393S1486 512 1600 380V729H0Z" />
+<path fill="#dff0cd" d="M0 565Q630 586 1010 526Q852 605 0 586ZM558 419Q710 442 871 400Q735 465 558 419" opacity=".46"/>
+<path fill="url(#ridge)" d="M0 282C180 243 267 531 483 541S759 639 880 687L1600 812V900H0Z" />
+<path fill="url(#hill)" d="M0 825C467 703 763 731 1017 588S1303 651 1600 358V900H0Z" />
+<path fill="none" stroke="#a4d291" stroke-width="3" stroke-linecap="round" opacity="0.26" d="M-35 845C515 691 798 759 1052 589S1347 654 1620 351"/>
+<path fill="none" stroke="#a4d291" stroke-width="4.2" stroke-linecap="round" opacity="0.26" d="M-29 884C515 721 798 777 1052 605S1347 683 1620 380"/>
+<path fill="none" stroke="#a4d291" stroke-width="5.4" stroke-linecap="round" opacity="0.26" d="M-23 923C515 751 798 795 1052 621S1347 712 1620 409"/>
+<path fill="none" stroke="#a4d291" stroke-width="6.6" stroke-linecap="round" opacity="0.26" d="M-17 962C515 781 798 813 1052 637S1347 741 1620 438"/>
+<path fill="none" stroke="#a4d291" stroke-width="7.8" stroke-linecap="round" opacity="0.26" d="M-11 1001C515 811 798 831 1052 653S1347 770 1620 467"/>
+<path fill="none" stroke="#a4d291" stroke-width="9" stroke-linecap="round" opacity="0.26" d="M-5 1040C515 841 798 849 1052 669S1347 799 1620 496"/>
+<path fill="none" stroke="#a4d291" stroke-width="10.2" stroke-linecap="round" opacity="0.26" d="M1 1079C515 871 798 867 1052 685S1347 828 1620 525"/>
+<path fill="none" stroke="#a4d291" stroke-width="11.4" stroke-linecap="round" opacity="0.26" d="M7 1118C515 901 798 885 1052 701S1347 857 1620 554"/>
+<path fill="none" stroke="#a4d291" stroke-width="12.6" stroke-linecap="round" opacity="0.26" d="M13 1157C515 931 798 903 1052 717S1347 886 1620 583"/>
+<path fill="none" stroke="#a4d291" stroke-width="13.799999999999999" stroke-linecap="round" opacity="0.26" d="M19 1196C515 961 798 921 1052 733S1347 915 1620 612"/>
+<g transform="translate(1165 522)" ><path fill="#3d7f7a" d="M-64-36Q-25-37 0-70Q25-37 64-36L49-28H-49ZM-29-58Q-8-62 0-88Q8-62 29-58L20-53H-20ZM-4-95H4V-70H-4ZM-39-29H-32V16H-39ZM32-29H39V16H32ZM-14-29H14V16H-14ZM-53 13H52L62 22H-71Z" /></g>
+<g transform="translate(851 262) scale(0.9)" ><path fill="#46827f" d="M-27-8Q-12-10 0-1Q9-16 30-16Q10-11 1 5Q-11-6-27-8Z" /></g>
+<g transform="translate(922 219) scale(0.6)" ><path fill="#46827f" d="M-27-8Q-12-10 0-1Q9-16 30-16Q10-11 1 5Q-11-6-27-8Z" /></g>
+<g transform="translate(791 243) scale(0.46)" ><path fill="#46827f" d="M-27-8Q-12-10 0-1Q9-16 30-16Q10-11 1 5Q-11-6-27-8Z" /></g>
+</svg>

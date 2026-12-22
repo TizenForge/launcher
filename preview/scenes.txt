@@ -1,0 +1,60 @@
+# name | launcher.conf overrides separated by ; | keys
+home          | |
+twelve-hour   | clock 12 |
+crowded       | extra apps | down
+crowded-end   | extra apps | down down down down down down down down
+gear          | | up
+wifi          | | up left
+home-empty    | favorites none |
+home-first    | first start |
+home-edit     | | hold ok right
+home-menu     | | right hold
+library       | | down down
+library-menu  | | down right hold
+library-info  | | down right hold down down down down ok
+library-folder| folder Media	smarttube	newpipe | down
+library-folder-menu| folder Media	smarttube	newpipe; folder Music	moonlight | down down right right right right right ok hold
+return        | | right right down down back
+console       | favorites none; favorite smarttube; favorite source:HDMI3; favorite moonlight | right
+switcher      | | home home
+switcher-menu | | home home hold
+settings      | | up ok down
+pick          | | up ok down down ok
+preferences   | | up ok down down down down down ok
+system        | | up ok down down down down down down ok
+grid          | layout grid |
+grid-settings | layout grid | up ok down down
+rename | favorites none; favorite source:HDMI3 | hold down down ok
+renamed | favorites none; favorite source:HDMI3; name source:HDMI3	Living room |
+knob-small      | size small                                  |
+knob-large      | size large                                  | right
+knob-clock-large| clock-size large                            |
+knob-clock-off  | clock-size off                              |
+wall-light      | saved light.jpg; wallpaper wallpaper:light.jpg                   |
+wall-light-bar  | saved light.jpg; wallpaper wallpaper:light.jpg                   | up
+wall-light-set  | saved light.jpg; wallpaper wallpaper:light.jpg                   | up ok down
+wall-busy       | saved busy.jpg; wallpaper wallpaper:busy.jpg                    |
+extreme-a       | saved light.jpg; wallpaper wallpaper:light.jpg; size large; clock 12        | right right
+extreme-b       | size small; clock-size off         | right
+extreme-c       | saved light.jpg; wallpaper wallpaper:light.jpg; layout grid; size small     | down right
+extreme-d       | layout grid; size large; clock-size off | right
+old-file        | wallpaper plum; layout grid; size medium; titles off                  |
+wall-fit        | saved busy.jpg; wallpaper wallpaper:busy.jpg; framing fit | 
+wall-rotation   | saved light.jpg; wallpaper koi | up ok ok down ok
+layout-focus    | | up ok down right
+wallpaper       | saved light.jpg; saved busy.jpg; wallpaper wallpaper:light.jpg | up ok ok
+remove          | saved light.jpg; saved busy.jpg; wallpaper wallpaper:light.jpg | up ok ok down down down down down down down ok
+art-day | wallpaper tea-garden |
+art-night | wallpaper blue-hour |
+art-clock | wallpaper drift; clock-size large |
+art-pick | | up ok ok right
+art-wrap | | up ok ok left
+wall-portrait | saved tall.jpg; wallpaper wallpaper:tall.jpg | up ok ok down down right
+art-dune | wallpaper dune |
+art-koi | wallpaper koi | down
+art-snow | wallpaper first-snow |
+banner | banner moonlight; banner newpipe; banner wholphin |
+banner-menu | | right right hold
+hidden | hidden com.samsung.tv.store | up ok down down down down down ok down down down down down ok
+hidden-back | hidden com.samsung.tv.store | up ok down down down down down ok down down down down down ok back
+hide | | down hold down down down ok
