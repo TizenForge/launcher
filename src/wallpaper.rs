@@ -121,7 +121,7 @@ pub fn shade(picture: &SharedPixelBuffer<Rgba8Pixel>) -> f32 {
     // The clock stays in this part of the screen with each tile size. A grid of samples is enough.
     for row in picture.as_slice().chunks_exact(width.max(1)).take(height * 82 / 100).skip(height * 54 / 100).step_by(4) {
         for pixel in row[..width * 27 / 100].iter().skip(width * 4 / 100).step_by(4) {
-            while contrast(pixel, shade) < 4.6 {
+            while contrast(pixel, shade) < 4.8 {
                 shade += 0.02;
             }
         }
