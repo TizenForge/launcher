@@ -30,6 +30,6 @@ cleanup() {
 }
 trap cleanup EXIT
 mkdir -p "$out"
-tizenforge install "$tpk"
+tizenforge install --root --autostart "$tpk"
 remote "touch /opt/usr/home/owner/apps_rw/$pkg/data/debug"
-tizenforge run "$pkg" --installed --seconds "$seconds" --keys "$keys" --out "$out" >"$out/result.json"
+tizenforge run --root "$pkg" --installed --seconds "$seconds" --keys "$keys" --out "$out" >"$out/result.json"
