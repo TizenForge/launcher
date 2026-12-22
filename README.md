@@ -17,7 +17,7 @@ tizenforge check
 tizenforge install launcher
 ```
 
-When the CLI offers to use Launcher as your Home screen, answer **y** to switch. Answer **n** to keep your current Home screen. Launcher stays installed either way. You can switch later with `tizenforge home set io.github.tizenforge.launcher`.
+When the CLI offers to use Launcher as your Home screen, answer **y** to switch. Answer **n** to keep your current Home screen. Launcher stays installed either way. You can switch later with `tizenforge home set launcher`.
 
 Samsung Home stays installed and Samsung services keep running. On the Samsung S90C with Tizen 7.0, we tested Launcher alone with System removed.
 
@@ -33,7 +33,7 @@ For a standalone installation, switch Home back before uninstalling Launcher.
 
 ```sh
 tizenforge home set com.samsung.tv.csfs
-tizenforge uninstall io.github.tizenforge.launcher
+tizenforge uninstall launcher
 ```
 
 If you used full setup, follow its [removal guide](https://github.com/TizenForge/tizenforge/blob/main/docs/setup.md#remove-tizenforge).
@@ -79,7 +79,7 @@ To build Launcher from this checkout, use Nix on Linux. For a packaged build, fo
 
 1. Run `nix build`.
 2. Run `tizenforge install result/io.github.tizenforge.launcher.tpk`.
-3. To make the launcher the Home app, run `tizenforge home set io.github.tizenforge.launcher`, or open Settings → System → Home app. [Home app](docs/settings.md#home-app) describes this row.
+3. To make the launcher the Home app, run `tizenforge home set launcher`, or open Settings → System → Home app. [Home app](docs/settings.md#home-app) describes this row.
 
 ## Android apps and games
 
