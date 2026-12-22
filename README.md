@@ -2,16 +2,37 @@
 
 # TizenForge Launcher
 
-> Most of the code and the documentation in this repository were written with AI tools.
+Choose what you see when you press **Home**. Keep favorite apps on the dock. Press **Down** for the Library, live TV and connected HDMI devices. Launcher works offline and leaves playback history inside each app.
 
-The launcher opens Tizen apps, Android apps packaged by ATL, live TV and connected HDMI devices. You choose what stays on the dock. The launcher keeps playback history inside the apps and needs no internet connection.
-
-![The launcher on the TV: a lake at night as the wallpaper, a large clock with the date, and a row of five apps. SmartTube has a white frame, because it has the focus](docs/home.jpg)
+![Five favorite apps sit below the clock on a moonlit lake. A white frame marks SmartTube as selected.](docs/home.jpg)
 
 *The pictures show example data. App names and icons belong to their owners.*
 
-To install it, run `tizenforge setup`. The [setup guide](https://tizenforge.github.io/setup.html) shows the steps.
+## Use Launcher on its own
 
+Use a Linux PC and the [development CLI](https://github.com/TizenForge/tizenforge#getting-started). Enable Developer Mode, then check the TV and install Launcher.
+
+```sh
+tizenforge check
+tizenforge install launcher
+```
+
+When the CLI offers to use Launcher as your Home screen, answer **y** to switch. Answer **n** to keep your current Home screen. Launcher stays installed either way. You can switch later with `tizenforge home set io.github.tizenforge.launcher`.
+
+This path needs no root. Samsung Home stays installed and Samsung services keep running. On the Samsung S90C with Tizen 7.0, Launcher opened automatically after a TV restart without System. Switching back to Samsung Home also worked. If Launcher stops while the TV is on, press **Home** to reopen it.
+
+The [full setup](https://github.com/TizenForge/system) also starts services, handles recovery if Launcher stops and lets you uninstall apps on the TV. It requires root. Installing Android apps from a PC does not require full setup.
+
+## Restore Samsung Home
+
+For a standalone installation, switch Home back before uninstalling Launcher.
+
+```sh
+tizenforge home set com.samsung.tv.csfs
+tizenforge uninstall io.github.tizenforge.launcher
+```
+
+If you used full setup, follow its [removal guide](https://github.com/TizenForge/tizenforge/blob/main/docs/setup.md#remove-tizenforge).
 
 ## Using the remote
 
@@ -22,11 +43,19 @@ To install it, run `tizenforge setup`. The [setup guide](https://tizenforge.gith
 | Hold OK | Move a favorite or remove it from Home. Hold for 800 ms. |
 | Down | Open the Library. Back or Up from the top row returns to the same favorite. |
 | Up, OK | Open Settings. |
-| Double Home | Show running apps. OK resumes one. Hold OK on one to close it. |
+| Double Home with System | Show running apps. OK resumes one. Hold OK on one to close it. |
 
 The launcher plays the navigation sounds of the TV. The sound feedback setting of the TV switches them off.
 
-On first launch the dock suggests up to five installed apps. Use **Settings → Choose favorites** to select several at once. Back saves the selection. You can also hold OK in the Library to add an app to Home, move it, add it to a folder or hide it. A move in the Library changes the sort to Your order. Hold OK on a folder to move it, rename it or ungroup its apps. You can rename an HDMI input. Each tile shows the icon and the name of the app. When an app also has a banner, "Show banner" puts the banner on its tile, and "Show icon" puts the icon back. Older wrappers have only a banner, so their tiles show it and the menu does not have this entry. "App info" shows the version, the app ID and the package ID, so you can tell two apps with the same name apart. For each app that is not part of the TV firmware, the menu also has "Uninstall". This needs TizenForge System, which asks you on the TV before it removes the app.
+On first launch, the dock suggests up to five installed apps. Open **Settings → Choose favorites** to select several at once. Press **Back** to save.
+
+Hold **OK** in the Library to open the menu.
+
+- Add an app to Home, move it, hide it or put it in a folder. Moving an app sets the sort order to **Your order**.
+- Rename a folder or HDMI input. You can also move a folder or ungroup its apps.
+- Choose **Show banner** or **Show icon** when both pictures are available. Older wrappers have only a banner.
+- Open **App info** for the version, app ID and package ID.
+- Uninstall shows only when System is on the TV. System asks for confirmation before removing an app outside the TV firmware.
 
 The Library shows five firmware apps: Apps, YouTube, My Contents, E-Manual and Samsung Home. The TV also has more than 100 internal firmware apps, such as tests and hotel tools, and the launcher does not list them. Samsung Home has the other apps of the TV. The Library also shows the tuner when the TV lists it and HDMI ports with a connected device. The device name comes from the TV. A shortcut belongs to its port, so it stays on Home when the device disconnects. Give it your own name to keep the label too.
 
@@ -42,6 +71,8 @@ The Grid layout opens straight into the Library. Up from the first row selects S
 
 ## Install
 
+To build Launcher from this checkout, use Nix on Linux. For a packaged build, follow [Use Launcher on its own](#use-launcher-on-its-own).
+
 1. Run `nix build`.
 2. Run `tizenforge install result/io.github.tizenforge.launcher.tpk`.
 3. To make the launcher the Home app, run `tizenforge home set io.github.tizenforge.launcher`, or open Settings → System → Home app. [Home app](docs/settings.md#home-app) describes this row.
@@ -55,6 +86,8 @@ The launcher has no Android code and does not know about games. ATL makes each A
 - [Design](docs/design.md): the navigation and layout rules of the installed version.
 - [Settings, wallpapers and files](docs/settings.md): the settings pages, the Home app, the wallpapers and `launcher.conf`.
 - [Development](docs/development.md): the source layout, the preview, the package, the calls to TizenForge System and the debug files.
+
+> Most of the code and the documentation in this repository were written with AI tools.
 
 ## License
 
