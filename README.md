@@ -19,7 +19,11 @@ tizenforge install launcher
 
 When the CLI offers to use Launcher as your Home screen, answer **y** to switch. Answer **n** to keep your current Home screen. Launcher stays installed either way. You can switch later with `tizenforge home set io.github.tizenforge.launcher`.
 
-This path needs no root. Samsung Home stays installed and Samsung services keep running. On the Samsung S90C with Tizen 7.0, Launcher opened automatically after a TV restart without System. Switching back to Samsung Home also worked. If Launcher stops while the TV is on, press **Home** to reopen it.
+Samsung Home stays installed and Samsung services keep running. On the Samsung S90C with Tizen 7.0, we tested Launcher alone with System removed.
+
+- Selecting Launcher as Home, updating it with `tizenforge install <file>` and switching back to Samsung Home all worked without root.
+- Launcher opened automatically after a TV restart. The **Home** button also opened it.
+- When Launcher stopped, it stayed closed until we pressed **Home** once. The menu had no **Uninstall** option without System.
 
 The [full setup](https://github.com/TizenForge/system) also starts services, handles recovery if Launcher stops and lets you uninstall apps on the TV. It requires root. Installing Android apps from a PC does not require full setup.
 
