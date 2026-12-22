@@ -49,7 +49,7 @@ pub struct Service {
     pending: Vec<(u64, Request, Instant)>,
     launcher: String,
     /// The app ID of TizenForge System, when the TV has it.
-    system: Option<String>,
+    pub system: Option<String>,
     fallback: bool,
     pub home: Home,
     removing: Option<Removing>,
@@ -111,6 +111,12 @@ impl Service {
                 self.home = Home::Unavailable(String::from("TizenForge System is not running"));
             }
         }
+    }
+
+    /// Only TizenForge System can remove an app, and the TV can be without it.
+    pub fn can_remove(&mut self) -> bool {
+        self.connect();
+        self.system.is_some()
     }
 
     /// Asks the service to remove an app. The service asks the user, and the TV then removes the package.

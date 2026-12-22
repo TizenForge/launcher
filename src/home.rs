@@ -1748,6 +1748,7 @@ impl Launcher {
             View::Switcher if self.recent_index < self.running.len() => Target::Running(self.recent_index),
             _ => return,
         };
+        let removable = self.service.can_remove();
         let s = &self.settings;
         let library = self.view == View::Library;
         let (title, items) = match target {
@@ -1792,7 +1793,7 @@ impl Launcher {
                 if app.source.is_none() {
                     add("App info", Action::Info);
                 }
-                if app.source.is_none() && !app.preload {
+                if app.source.is_none() && !app.preload && removable {
                     add("Uninstall", Action::Uninstall);
                 }
                 (self.label(i).to_string(), items)

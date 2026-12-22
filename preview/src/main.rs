@@ -255,7 +255,7 @@ fn start(scene: &Scene, root: &Path, out: &Path) -> HomeWindow {
             // The saved wallpapers of the launcher, with a USB picture of the fixtures.
             std::fs::create_dir_all(data.join("wallpapers")).unwrap();
             std::fs::copy(root.join("usb").join(picture), data.join("wallpapers").join(picture)).unwrap();
-        } else {
+        } else if line != "no system" {
             conf.push_str(line);
             conf.push('\n');
         }
@@ -265,7 +265,9 @@ fn start(scene: &Scene, root: &Path, out: &Path) -> HomeWindow {
     }
     let ui = HomeWindow::new().unwrap();
     ui.on_renamed(|text| with(|l| l.renamed(&text)));
-    let launcher = Launcher::new(ui.clone_strong(), String::from("io.github.tizenforge.launcher"), data, service::Service::empty());
+    let mut service = service::Service::empty();
+    service.system = (!scene.settings.iter().any(|line| line == "no system")).then(|| "io.github.tizenforge.system".into());
+    let launcher = Launcher::new(ui.clone_strong(), String::from("io.github.tizenforge.launcher"), data, service);
     LAUNCHER.set(Some(launcher));
     ui.show().unwrap();
     ui

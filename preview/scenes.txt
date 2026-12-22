@@ -11,6 +11,7 @@ home-edit     | | hold ok right
 home-menu     | | right hold
 library       | | down down
 library-menu  | | down right hold
+library-alone | no system | down right hold
 library-info  | | down right hold down down down down ok
 library-folder| folder Media	smarttube	newpipe | down
 library-folder-menu| folder Media	smarttube	newpipe; folder Music	moonlight | down down right right right right right ok hold
