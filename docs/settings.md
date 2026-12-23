@@ -2,6 +2,12 @@
 
 This page describes the settings pages, the Home app, the wallpapers and the files of the launcher. The [README](../README.md) describes the use.
 
+## Layout and top bar
+
+The screen on the left shows your actual layout. Use Left and Right on a setting to see changes immediately. You can choose one wallpaper, or let the launcher rotate through all wallpapers. The launcher has 20 built-in wallpapers, and you can add your own. You can also show five to seven tiles per row. The time shows in the top bar in 24-hour format, and you can choose a large clock with the date or no clock. The top bar also shows the network: the WiFi strength, Ethernet, an animation while the WiFi connects, or a crossed icon without a network. Left from the gear selects the network icon, and OK on it opens Samsung's network setup.
+
+The Grid layout opens straight into the Library. Up from the first row selects Settings. This layout has no Choose favorites, and Settings → Preferences holds the Library sort in both layouts. Your pins are still there when you switch back to Dock.
+
 ## Settings pages
 
 Settings → Preferences holds the Library sort, the time format, and the motion and double Home options. "Row ends" sets where Left and Right go at the end of a Library row: to the next row, or to the other end of the same row. When some apps are hidden, it also shows Hidden apps. Hold OK on an app there to show it in the Library again. Back returns to Preferences. Settings → System holds the Home app, the import and export of the launcher file, and the version of the launcher. The Library shows the HDMI inputs, because the TV has no source list that another app can open.

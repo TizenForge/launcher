@@ -17,24 +17,33 @@ tizenforge check
 tizenforge install launcher
 ```
 
-When the CLI offers to use Launcher as your Home screen, answer **y** to switch. Answer **n** to keep your current Home screen. Launcher stays installed either way. You can switch later with `tizenforge home set launcher`.
+This needs no root and does not change your Home screen. Open Launcher from the app list of the TV.
+
+To open Launcher with the **Home** button, you need root. With [SSH (Root)](https://github.com/TizenForge/sshd#install) on the TV, run these commands.
+
+```sh
+tizenforge install python3
+tizenforge home set launcher
+```
+
+Without root, `tizenforge home set --boot launcher` changes only the app that the TV opens at its start. It needs the packages `ssh-user` and `python3`.
 
 Samsung Home stays installed and Samsung services keep running. On the Samsung S90C with Tizen 7.0, we tested Launcher alone with System removed.
 
-- Selecting Launcher as Home, updating it with `tizenforge install <file>` and switching back to Samsung Home all worked without root.
-- Launcher opened automatically after a TV restart. The **Home** button also opened it.
+- Launcher as the Home app opened automatically after a TV restart. The **Home** button also opened it.
 - When Launcher stopped, it stayed closed until we pressed **Home** once. The menu had no **Uninstall** option without System.
 
-The [full setup](https://github.com/TizenForge/system) also starts services, handles recovery if Launcher stops and lets you uninstall apps on the TV. The setup requires root, because it also installs the root helpers of System. System [works without them](https://github.com/TizenForge/system#root-helpers) with some limits. Installing Android apps from a PC does not require full setup.
+The [full setup](https://github.com/TizenForge/system) also starts services, handles recovery if Launcher stops and lets you uninstall apps on the TV. The setup normally uses root. It also works [without root](https://github.com/TizenForge/tizenforge/blob/main/docs/setup.md#set-up-without-root) with some limits. Installing Android apps from a PC does not require full setup.
 
 ## Restore Samsung Home
 
-For a standalone installation, switch Home back before uninstalling Launcher.
+For a standalone installation, uninstall Launcher. If Launcher is your Home app, this first makes Samsung Home the Home app again.
 
 ```sh
-tizenforge home set samsung
 tizenforge uninstall launcher
 ```
+
+To keep Launcher installed, run `tizenforge home set samsung` instead.
 
 If you used full setup, follow its [removal guide](https://github.com/TizenForge/tizenforge/blob/main/docs/setup.md#remove-tizenforge).
 
@@ -67,28 +76,22 @@ The Library shows five firmware apps: Apps, YouTube, My Contents, E-Manual and S
 
 ![Settings on the right, with the wallpaper, the layout, the favorites, the tile size and the clock. On the left, a small picture of the screen shows each change at once](docs/settings.jpg)
 
-The screen on the left shows your actual layout. Use Left and Right on a setting to see changes immediately. You can choose one wallpaper, or let the launcher rotate through all wallpapers. The launcher has 20 built-in wallpapers, and you can add your own. You can also show five to seven tiles per row. The time shows in the top bar in 24-hour format, and you can choose a large clock with the date or no clock. The top bar also shows the network: the WiFi strength, Ethernet, an animation while the WiFi connects, or a crossed icon without a network. Left from the gear selects the network icon, and OK on it opens Samsung's network setup.
+Choose one of 20 built-in wallpapers or add your own. You can also change the layout, the number of tiles per row and the clock. The small screen on the left shows each change at once.
 
-The Grid layout opens straight into the Library. Up from the first row selects Settings. This layout has no Choose favorites, and Settings → Preferences holds the Library sort in both layouts. Your pins are still there when you switch back to Dock.
+[Settings, wallpapers and files](docs/settings.md) describes the layouts, the Preferences and System pages, the Home app, the wallpapers and the settings file.
 
-[Settings, wallpapers and files](docs/settings.md) describes the Preferences and System pages, the Home app, the wallpapers and the settings file.
-
-## Install
+## Build
 
 To build Launcher from this checkout, use Nix on Linux. For a packaged build, follow [Use Launcher on its own](#use-launcher-on-its-own).
 
 1. Run `nix build`.
 2. Run `tizenforge install result/io.github.tizenforge.launcher.tpk`.
-3. To make the launcher the Home app, run `tizenforge home set launcher`, or open Settings → System → Home app. [Home app](docs/settings.md#home-app) describes this row.
-
-## Android apps and games
-
-The launcher has no Android code and does not know about games. ATL makes each Android app a Tizen package of its own, and the package ID is the Android package name. [retro](https://github.com/TizenForge/retro) makes each retro game a Tizen package of its own, `io.github.tizenforge.rom.<id>`. The launcher shows these apps in the Library and starts them with app_control, as it starts other apps.
+3. To make the launcher the Home app, run `tizenforge home set launcher` with root, or open Settings → System → Home app. [Home app](docs/settings.md#home-app) describes this row.
 
 ## More
 
 - [Design](docs/design.md): the navigation and layout rules of the installed version.
-- [Settings, wallpapers and files](docs/settings.md): the settings pages, the Home app, the wallpapers and `launcher.conf`.
+- [Settings, wallpapers and files](docs/settings.md): the layouts, the settings pages, the Home app, the wallpapers and `launcher.conf`.
 - [Development](docs/development.md): the source layout, the preview, the package, the calls to TizenForge System and the debug files.
 
 > Most of the code and the documentation in this repository were written with AI tools.
