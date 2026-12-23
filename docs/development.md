@@ -10,7 +10,7 @@ This page is for work on the launcher. The [README](../README.md) describes the 
 | `src/home.rs` | Navigation, focus, device discovery, menus and settings pages |
 | `src/apps.rs` | Apps and devices, favorites, Library and folders |
 | `src/settings.rs` | The settings file `launcher.conf` |
-| `src/service.rs` | The Home checkbox. It uses the crate [`tizenforge-system-client`](https://github.com/TizenForge/system/blob/main/crates/tizenforge-system-client) of system |
+| `src/service.rs` | The requests to TizenForge System: the Home app, the removal of an app and the end of an app. It uses the crate [`tizenforge-system-client`](https://github.com/TizenForge/system/blob/main/crates/tizenforge-system-client) of system |
 | `src/controls.rs` | App launch and switcher actions, TV source discovery and selection, navigation sounds |
 | `src/icon.rs` | The decode of an icon, its logo and the colour of its tile, and the mean colour of a picture |
 | `src/wallpaper.rs` | The built-in SVG wallpapers, the saved wallpapers, the rotation, the framing of a wallpaper, and the accent of each wallpaper |
@@ -29,7 +29,7 @@ preview/fixtures.py target/preview/fixtures --icons path/to/icons --usb path/to/
 preview/run target/preview/fixtures target/preview/desktop home library settings console crowded-end
 ```
 
-For a TV run, build in the dev shell and pack a separate test ID. This does not change the installed `io.github.tizenforge.launcher`.
+A TV run needs SSH (Root) on the TV, with your PC paired. Build in the dev shell and pack a separate test ID. This does not change the installed `io.github.tizenforge.launcher`.
 
 ```sh
 nix develop -c cargo build --release
@@ -38,13 +38,13 @@ nix run .#preview-pack -- "$PWD/target/armv5te-unknown-linux-gnueabi/release/lib
 TV_HOST=<TV address> tizenforge lock -- preview/tv target/preview/pack/org.tfpreview.launcher.tpk target/preview/tv "screenshot,down,1,screenshot,back,up,enter,1,screenshot"
 ```
 
-`preview/tv` refuses to replace an existing preview package. On exit it removes the temporary package and verifies the Home selection and any installed Home binary and configuration hashes. The preview has its own prefix and cannot use the installed launcher's System service.
+`preview/tv` refuses to replace an existing preview package. On exit it removes the temporary package and verifies the Home selection and any installed Home binary and configuration hashes. The preview has its own prefix. It can read the Home app from the installed System, but System refuses its requests to close or remove apps.
 
 ## Package
 
 `lib.package { prefix }` builds the package `<prefix>.launcher.tpk` with `lib.nativeApp` of the flake input `loader` (`tizenforge/loader`). The flake gives the platform crates to `lib.nativeApp` with `platform`. The Home app `<prefix>.launcher` loads `libtizenforge_launcher.so` from `res/app`. The fonts are Lexend Deca Light, Regular and SemiBold in `res/app/fonts`.
 
-`TizenForge.Loader.dll` starts the ELF loader `libtfloader.so`. The ELF loader loads the main library and calls `tizenforge_app_main`, which the macro `tizenforge_app::app_main!` makes. `slint::run_event_loop` runs the UI, and `tizenforge_slint::on_app_event` delivers app events. `Event::AppControl` and `Event::RaiseRequested` read the installed apps again and show the home screen. The launcher connects to TizenForge System when Settings opens for the first time. `Event::MessageReceived` gives the answers of TizenForge System. Without a change the launcher draws no frames and waits. A thread decodes the icons, and the UI shows each icon when it is ready. Slint animates focus and scrolling. Wallpaper decoding runs off the UI thread.
+`TizenForge.Loader.dll` starts the ELF loader `libtfloader.so`. The ELF loader loads the main library and calls `tizenforge_app_main`, which the macro `tizenforge_app::app_main!` makes. `slint::run_event_loop` runs the UI, and `tizenforge_slint::on_app_event` delivers app events. `Event::AppControl` and `Event::RaiseRequested` read the installed apps again and show the home screen. The launcher connects to TizenForge System when Settings or the menu of a tile opens for the first time. `Event::MessageReceived` gives the answers of TizenForge System. Without a change the launcher draws no frames and waits. A thread decodes the icons, and the UI shows each icon when it is ready. Slint animates focus and scrolling. Wallpaper decoding runs off the UI thread.
 
 The packages of this flake have the prefix `io.github.tizenforge`, so an install of one replaces the launcher on the TV. Another flake can give its own prefix to `lib.package`.
 

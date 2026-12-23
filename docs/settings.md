@@ -10,7 +10,7 @@ Settings → Preferences holds the Library sort, the time format, and the motion
 
 The row "Home app" in Settings → System shows the app that the Home button opens. OK on the row opens the TizenForge app, which has a page to choose the Home app and the services of the TV. The launcher itself does not change the Home app. Without TizenForge System the row is disabled, and a text at the top of the page tells why.
 
-When another app is the Home app and you leave it with no other app in front, the launcher opens. To leave a Home app at another time, hold Home for 3 seconds. This opens Samsung Home and ends the Home app. You can open the launcher from there.
+When another app is the Home app and you leave it with no other app in front, the launcher opens. To leave a Home app at another time, hold Home for 3 seconds. This opens Samsung Home and ends the Home app. It needs the root helpers of TizenForge System, and Startup as the Home app of the TV. You can open the launcher from there.
 
 TizenForge System opens the launcher again after it ends. It selects Samsung Home only when the launcher ends three times in a row within 60 seconds of its start. An update of the launcher starts a new count. After such a change the launcher shows a notice when the settings open, until the launcher is the Home app again.
 

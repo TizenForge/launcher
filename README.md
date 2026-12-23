@@ -25,7 +25,7 @@ Samsung Home stays installed and Samsung services keep running. On the Samsung S
 - Launcher opened automatically after a TV restart. The **Home** button also opened it.
 - When Launcher stopped, it stayed closed until we pressed **Home** once. The menu had no **Uninstall** option without System.
 
-The [full setup](https://github.com/TizenForge/system) also starts services, handles recovery if Launcher stops and lets you uninstall apps on the TV. It requires root. Installing Android apps from a PC does not require full setup.
+The [full setup](https://github.com/TizenForge/system) also starts services, handles recovery if Launcher stops and lets you uninstall apps on the TV. The setup requires root, because it also installs the root helpers of System. System [works without them](https://github.com/TizenForge/system#root-helpers) with some limits. Installing Android apps from a PC does not require full setup.
 
 ## Restore Samsung Home
 
