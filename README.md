@@ -4,7 +4,7 @@
 
 Choose what you see when you press **Home**. Keep favorite apps on the dock. Press **Down** for the Library, live TV and connected HDMI devices. Launcher works offline and leaves playback history inside each app.
 
-![Five favorite apps sit below the clock on a moonlit lake. A white frame marks SmartTube as selected.](docs/home.jpg)
+![Five favorite apps sit in a row over a moonlit lake. The top bar shows the time. A white frame marks SmartTube as selected.](docs/home.jpg)
 
 *The pictures show example data. App names and icons belong to their owners.*
 
@@ -67,7 +67,7 @@ The Library shows five firmware apps: Apps, YouTube, My Contents, E-Manual and S
 
 ![Settings on the right, with the wallpaper, the layout, the favorites, the tile size and the clock. On the left, a small picture of the screen shows each change at once](docs/settings.jpg)
 
-The screen on the left shows your actual layout. Use Left and Right on a setting to see changes immediately. You can choose one wallpaper, or let the launcher rotate through all wallpapers. The launcher has 20 built-in wallpapers, and you can add your own. You can also show five to seven tiles per row. The time shows in the top bar, and you can choose a large clock with the date or no clock. The top bar also shows the network: the WiFi strength, Ethernet, an animation while the WiFi connects, or a crossed icon without a network. Left from the gear selects the network icon, and OK on it opens Samsung's network setup.
+The screen on the left shows your actual layout. Use Left and Right on a setting to see changes immediately. You can choose one wallpaper, or let the launcher rotate through all wallpapers. The launcher has 20 built-in wallpapers, and you can add your own. You can also show five to seven tiles per row. The time shows in the top bar in 24-hour format, and you can choose a large clock with the date or no clock. The top bar also shows the network: the WiFi strength, Ethernet, an animation while the WiFi connects, or a crossed icon without a network. Left from the gear selects the network icon, and OK on it opens Samsung's network setup.
 
 The Grid layout opens straight into the Library. Up from the first row selects Settings. This layout has no Choose favorites, and Settings → Preferences holds the Library sort in both layouts. Your pins are still there when you switch back to Dock.
 

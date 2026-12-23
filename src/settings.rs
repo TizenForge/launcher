@@ -115,7 +115,7 @@ impl Default for Settings {
             layout: Layout::Shelf,
             size: CardSize::Medium,
             clock_size: ClockSize::Small,
-            clock: ClockFormat::System,
+            clock: ClockFormat::Hours24,
             reduced_motion: false,
             sort: Sort::Custom,
             switcher: true,
