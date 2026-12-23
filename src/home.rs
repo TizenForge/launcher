@@ -170,6 +170,10 @@ pub struct Launcher {
     gear: bool,
     scanning: bool,
     wallpaper_generation: std::sync::Arc<std::sync::atomic::AtomicU32>,
+    /// The parts of the first frame that still load.
+    first_wallpaper: bool,
+    first_icons: bool,
+    shown: bool,
     apps: Vec<App>,
     art: HashMap<String, Art>,
     generation: u32,
@@ -338,6 +342,9 @@ impl Launcher {
             gear: false,
             scanning: false,
             wallpaper_generation: Default::default(),
+            first_wallpaper: true,
+            first_icons: false,
+            shown: false,
             apps: Vec::new(),
             art: HashMap::new(),
             generation: 0,
@@ -407,6 +414,28 @@ impl Launcher {
             launcher.scan_inputs();
         }
         launcher
+    }
+
+    /// Shows the window when the wallpaper and the icons of the home screen are ready, so that the first frame is complete.
+    fn first_frame(&mut self) {
+        if !self.first_wallpaper && !self.first_icons {
+            self.show_window();
+        }
+    }
+
+    pub fn show_window(&mut self) {
+        if std::mem::replace(&mut self.shown, true) {
+            return;
+        }
+        log::info!("launcher: shows the window, wallpaper {}, icons {}", !self.first_wallpaper, !self.first_icons);
+        let ui = self.ui.as_weak();
+        // The window can send events at once, and they need the launcher, which is in use here.
+        slint::Timer::single_shot(Duration::ZERO, move || {
+            if let Some(Err(e)) = ui.upgrade().map(|ui| ui.show()) {
+                log::error!("launcher: cannot show the window: {e}");
+                let _ = slint::quit_event_loop();
+            }
+        });
     }
 
     // Apps, art and settings.
@@ -508,8 +537,14 @@ impl Launcher {
             return;
         }
         jobs.sort_by_key(|(id, _)| self.settings.favorites.iter().position(|f| f == id).unwrap_or(usize::MAX));
+        // The favorites are first in the list. Without favorites, the home screen can need each icon.
+        let first = match jobs.iter().filter(|(id, _)| self.settings.is_favorite(id)).count() {
+            0 => jobs.len(),
+            favorites => favorites,
+        };
+        self.first_icons = true;
         std::thread::spawn(move || {
-            for (id, path) in jobs {
+            for (i, (id, path)) in jobs.into_iter().enumerate() {
                 match crate::icon::load(&path, ICON_SIZE) {
                     Ok(icon) => {
                         let icon = if id == apps::STORE { crate::icon::banner(icon) } else { icon };
@@ -527,6 +562,12 @@ impl Launcher {
                         }
                     }
                     Err(e) => log::info!("launcher: icon {}: {e}", path.display()),
+                }
+                if i + 1 == first {
+                    crate::send(|launcher| {
+                        launcher.first_icons = false;
+                        launcher.first_frame();
+                    });
                 }
             }
         });
@@ -626,6 +667,8 @@ impl Launcher {
                     launcher.ui.set_wallpaper(Image::from_rgba8(picture));
                     launcher.ui.set_has_wallpaper(true);
                 }
+                launcher.first_wallpaper = false;
+                launcher.first_frame();
             });
         });
     }

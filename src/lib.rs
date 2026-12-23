@@ -21,6 +21,8 @@ use tizenforge_app::{Application, Event};
 use tizenforge_packages::{PackageEventState, PackageManager, PackagesEvent};
 use tizenforge_system::AvOutput;
 
+/// The window shows after this time also when a part of the first frame still loads.
+const FIRST_FRAME: Duration = Duration::from_millis(1500);
 const FONTS: [&str; 3] = ["LexendDeca-Light.ttf", "LexendDeca-Regular.ttf", "LexendDeca-SemiBold.ttf"];
 
 slint::include_modules!();
@@ -157,8 +159,8 @@ fn main(app: &Application) -> Result<(), Box<dyn Error>> {
     let _packages = PackageManager::watch(app).inspect_err(|e| log::error!("launcher: package watch: {e}")).ok();
     let clock = Timer::default();
     clock.start(TimerMode::Repeated, Duration::from_secs(1), || with(Launcher::tick));
-    ui.show()?;
-    steps.done("show");
+    // The launcher shows the window when the first frame is complete.
+    Timer::single_shot(FIRST_FRAME, || with(Launcher::show_window));
     log::info!("launcher: ready in {} ms{}", steps.last.0.as_millis(), steps.text);
     slint::run_event_loop()?;
     LAUNCHER.set(None);

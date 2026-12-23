@@ -3974,8 +3974,8 @@ checksum = "fd3ca314f692efd6c868f8408f53fe444634a845f96c028b97d35f6a1f79f0ee"
 
 [[package]]
 name = "tizenforge-app"
-version = "0.1.0"
-source = "git+https://github.com/TizenForge/platform.git#d24bcc377caf2c9c9d88c6f29121e7c14ea8273a"
+version = "0.2.0"
+source = "git+https://github.com/TizenForge/platform.git#ede67cc0827049226ab6a7132965e20ec17d3aac"
 dependencies = [
  "libc",
  "log",
@@ -3984,8 +3984,8 @@ dependencies = [
 
 [[package]]
 name = "tizenforge-http"
-version = "0.1.0"
-source = "git+https://github.com/TizenForge/platform.git#d24bcc377caf2c9c9d88c6f29121e7c14ea8273a"
+version = "0.2.0"
+source = "git+https://github.com/TizenForge/platform.git#ede67cc0827049226ab6a7132965e20ec17d3aac"
 dependencies = [
  "tizenforge-app",
  "tizenforge-sys",
@@ -3993,8 +3993,8 @@ dependencies = [
 
 [[package]]
 name = "tizenforge-image"
-version = "0.1.0"
-source = "git+https://github.com/TizenForge/platform.git#d24bcc377caf2c9c9d88c6f29121e7c14ea8273a"
+version = "0.2.0"
+source = "git+https://github.com/TizenForge/platform.git#ede67cc0827049226ab6a7132965e20ec17d3aac"
 dependencies = [
  "libc",
  "libloading",
@@ -4023,8 +4023,8 @@ dependencies = [
 
 [[package]]
 name = "tizenforge-packages"
-version = "0.1.0"
-source = "git+https://github.com/TizenForge/platform.git#d24bcc377caf2c9c9d88c6f29121e7c14ea8273a"
+version = "0.2.0"
+source = "git+https://github.com/TizenForge/platform.git#ede67cc0827049226ab6a7132965e20ec17d3aac"
 dependencies = [
  "libc",
  "log",
@@ -4034,8 +4034,8 @@ dependencies = [
 
 [[package]]
 name = "tizenforge-slint"
-version = "0.1.0"
-source = "git+https://github.com/TizenForge/platform.git#d24bcc377caf2c9c9d88c6f29121e7c14ea8273a"
+version = "0.2.0"
+source = "git+https://github.com/TizenForge/platform.git#ede67cc0827049226ab6a7132965e20ec17d3aac"
 dependencies = [
  "fontique",
  "i-slint-core",
@@ -4048,8 +4048,8 @@ dependencies = [
 
 [[package]]
 name = "tizenforge-sys"
-version = "0.1.0"
-source = "git+https://github.com/TizenForge/platform.git#d24bcc377caf2c9c9d88c6f29121e7c14ea8273a"
+version = "0.2.0"
+source = "git+https://github.com/TizenForge/platform.git#ede67cc0827049226ab6a7132965e20ec17d3aac"
 dependencies = [
  "libc",
  "libloading",
@@ -4057,8 +4057,8 @@ dependencies = [
 
 [[package]]
 name = "tizenforge-system"
-version = "0.1.0"
-source = "git+https://github.com/TizenForge/platform.git#d24bcc377caf2c9c9d88c6f29121e7c14ea8273a"
+version = "0.2.0"
+source = "git+https://github.com/TizenForge/platform.git#ede67cc0827049226ab6a7132965e20ec17d3aac"
 dependencies = [
  "libc",
  "log",
@@ -4087,13 +4087,13 @@ dependencies = [
 
 [[package]]
 name = "tizenforge-ui"
-version = "0.1.0"
-source = "git+https://github.com/TizenForge/platform.git#d24bcc377caf2c9c9d88c6f29121e7c14ea8273a"
+version = "0.2.0"
+source = "git+https://github.com/TizenForge/platform.git#ede67cc0827049226ab6a7132965e20ec17d3aac"
 
 [[package]]
 name = "tizenforge-window"
-version = "0.1.0"
-source = "git+https://github.com/TizenForge/platform.git#d24bcc377caf2c9c9d88c6f29121e7c14ea8273a"
+version = "0.2.0"
+source = "git+https://github.com/TizenForge/platform.git#ede67cc0827049226ab6a7132965e20ec17d3aac"
 dependencies = [
  "glow",
  "khronos-egl",
