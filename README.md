@@ -32,7 +32,7 @@ The [full setup](https://github.com/TizenForge/system) also starts services, han
 For a standalone installation, switch Home back before uninstalling Launcher.
 
 ```sh
-tizenforge home set com.samsung.tv.csfs
+tizenforge home set samsung
 tizenforge uninstall launcher
 ```
 
