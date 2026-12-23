@@ -34,7 +34,10 @@ use std::time::{Duration, Instant};
 /// The fixture folder of the current scene.
 static FIXTURES: Mutex<Option<PathBuf>> = Mutex::new(None);
 
-thread_local! { static EXTRA: std::cell::Cell<bool> = const { std::cell::Cell::new(false) }; }
+thread_local! {
+    static EXTRA: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };
+    static CONNECTING: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };
+}
 
 fn fixtures() -> PathBuf {
     FIXTURES.lock().unwrap().clone().expect("a scene is active")
@@ -136,7 +139,7 @@ mod controls {
     pub fn play(_: tizenforge_system::UiSound) {}
 
     pub fn network() -> (i32, i32) {
-        (1, 3)
+        if crate::CONNECTING.with(|x| x.get()) { (3, 0) } else { (1, 3) }
     }
 
     pub fn inputs() -> Option<Vec<tizenforge_system::Input>> {
@@ -243,6 +246,7 @@ fn scene(line: &str) -> Option<Scene> {
 /// Writes the settings file of a scene and starts the launcher with it.
 fn start(scene: &Scene, root: &Path, out: &Path) -> HomeWindow {
     EXTRA.with(|x| x.set(scene.settings.iter().any(|s| s == "extra apps")));
+    CONNECTING.with(|x| x.set(scene.settings.iter().any(|s| s == "connecting")));
     *FIXTURES.lock().unwrap() = Some(root.to_path_buf());
     let data = out.join(".data").join(&scene.name);
     let _ = std::fs::remove_dir_all(&data);
@@ -255,7 +259,7 @@ fn start(scene: &Scene, root: &Path, out: &Path) -> HomeWindow {
             // The saved wallpapers of the launcher, with a USB picture of the fixtures.
             std::fs::create_dir_all(data.join("wallpapers")).unwrap();
             std::fs::copy(root.join("usb").join(picture), data.join("wallpapers").join(picture)).unwrap();
-        } else if line != "no system" {
+        } else if line != "no system" && line != "connecting" {
             conf.push_str(line);
             conf.push('\n');
         }

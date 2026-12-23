@@ -134,16 +134,24 @@ component Stroke inherits Path {
     stroke-line-join: round;
 }
 
-// The network icon in the style of `Glyph`: a WiFi fan with its strength, an Ethernet port, a fan that fills while
-// the WiFi connects, or a crossed fan without a network.
+component Ring inherits Path {
+    width: 100%;
+    height: 100%;
+    viewbox-width: 60;
+    viewbox-height: 60;
+    stroke-width: 4px;
+    stroke-line-cap: round;
+}
+
+// The network icon in the style of `Glyph`: a WiFi fan with its strength, an Ethernet port, a dimmed fan in a ring that
+// turns while the WiFi connects, or a crossed fan without a network.
 export component Network {
     in property <int> kind;
     in property <int> bars;
     in property <color> ink: Theme.text;
-    property <color> dim: root.ink.with-alpha(0.3);
-    // Arcs from 0 to 3 light up in turn. animation-tick draws frames only while the WiFi connects.
-    property <int> step: root.kind == 3 ? mod(floor(animation-tick() / 300ms), 4) : 0;
-    property <int> lit: root.kind == 1 ? root.bars : root.kind == 3 ? root.step + 1 : 0;
+    // A fan of one tone does not look like a strength.
+    property <color> dim: root.ink.with-alpha(root.kind == 3 ? 0.65 : 0.3);
+    property <int> lit: root.kind == 1 ? root.bars : 0;
     width: 34px;
     height: 34px;
     if root.kind == 2: Stroke {
@@ -171,6 +179,22 @@ export component Network {
         if root.kind == 0: Stroke {
             stroke: root.ink;
             commands: "M4 3 L20 21";
+        }
+    }
+    // The ring exists only while the WiFi connects, because animation-tick draws frames all the time.
+    if root.kind == 3: Rectangle {
+        x: (parent.width - self.width) / 2;
+        y: (parent.height - self.height) / 2;
+        width: 60px;
+        height: 60px;
+        Ring {
+            stroke: root.ink.with-alpha(0.2);
+            commands: "M30 2 A28 28 0 1 1 30 58 A28 28 0 1 1 30 2 Z";
+        }
+        Ring {
+            stroke: root.ink;
+            commands: "M30 2 A28 28 0 0 1 58 30";
+            transform-rotation: mod(animation-tick(), 1100ms) / 1100ms * 360deg;
         }
     }
 }

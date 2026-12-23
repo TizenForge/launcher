@@ -5,6 +5,9 @@ crowded       | extra apps | down
 crowded-end   | extra apps | down down down down down down down down
 gear          | | up
 wifi          | | up left
+connecting    | connecting |
+connecting-2  | connecting | 300
+connecting-focus | connecting | up left
 home-empty    | favorites none |
 home-first    | first start |
 home-edit     | | hold ok right
