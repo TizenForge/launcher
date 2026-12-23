@@ -22,6 +22,7 @@ fn plain(code: &str) -> &'static str {
         "denied" | "invalid" => "TizenForge System refused the request",
         "unsupported" => "Update TizenForge System for this function",
         "home" => "TizenForge System protects this app",
+        "no-root" => "This needs the root helpers of TizenForge System",
         _ => "TizenForge System cannot do this now",
     }
 }
